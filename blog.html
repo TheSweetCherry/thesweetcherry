@@ -9,14 +9,23 @@
   <aside class="window snowcap">
     <div class="window-title">📂 all posts</div>
     <div class="post-list" id="list"><div class="empty-note">loading...</div></div>
-    <div style="padding:8px 12px;font-size:11px;text-align:right"><a href="write.html" style="color:var(--cherry)">✎</a></div>
+    <div id="ownerLink" class="hidden" style="padding:8px 12px;font-size:11px;text-align:right"><a href="write.html" style="color:var(--cherry);font-weight:900">✎ write a post</a></div>
   </aside>
   <main class="window snowcap">
     <div class="window-title" id="viewTitle">✎ reading</div>
     <article class="post-view" id="view"><div class="empty-note">loading my posts... ♡</div></article>
+    <section class="comments" id="comments">
+      <h3>💬 comments <span id="cCount"></span></h3>
+      <div id="cList"><div class="c-empty">loading comments...</div></div>
+      <div class="c-form">
+        <input id="cName" maxlength="40" placeholder="nickname">
+        <textarea id="cMsg" maxlength="500" rows="3" placeholder="what do you think? ♡ (be kind)"></textarea>
+        <div class="c-row"><span id="cNote"></span><button class="btn hot" id="cSend">POST ♡</button></div>
+      </div>
+    </section>
   </main>
 </div>
-<script src="common.js"></script><script src="blog.js"></script><script>
+<script src="common.js"></script><script src="blog.js"></script><script src="cherrydb.js"></script><script>
 let posts=[];
 const B=CherryBlog;
 function show(id){
@@ -29,7 +38,40 @@ function show(id){
   viewTitle.textContent='✎ '+p.title+'.txt';
   document.title=p.title+' ✎ TheSweetCherry';
   list.querySelectorAll('.post-link').forEach(b=>b.classList.toggle('on',b.dataset.id===p.id));
+  loadComments(p.id);
 }
+/* the ✎ link only shows on a device where the GitHub key is saved (yours) */
+try{const c=JSON.parse(localStorage.getItem('tscGitCfg')||'{}');if(c.token)ownerLink.classList.remove('hidden')}catch(_){}
+
+/* comments under each post (saved in Supabase, table: blog_comments) */
+let curPost=null;
+function when(t){const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+function drawComment(c){const d=document.createElement('div');d.className='c-item';const h=document.createElement('div');h.className='c-who';h.textContent=(c.name||'anonymous')+' ';const t=document.createElement('small');t.textContent=when(c.created_at);h.appendChild(t);const m=document.createElement('div');m.className='c-msg';m.textContent=c.message;d.append(h,m);return d}
+async function loadComments(id){
+  curPost=id;cList.innerHTML='<div class="c-empty">loading comments...</div>';cCount.textContent='';
+  try{
+    const rows=await CherryDB.get('blog_comments',`select=name,message,created_at&post_id=eq.${encodeURIComponent(id)}&order=created_at.asc&limit=200`);
+    if(curPost!==id)return;
+    cList.innerHTML='';cCount.textContent=rows.length?`(${rows.length})`:'';
+    if(!rows.length)cList.innerHTML='<div class="c-empty">no comments yet... be the first! ♡</div>';
+    rows.forEach(c=>cList.appendChild(drawComment(c)));
+  }catch(e){console.warn('comments:',e.message);cList.innerHTML='<div class="c-empty">comments are taking a nap right now ❄ try again later</div>'}
+}
+cSend.onclick=async()=>{
+  const message=cMsg.value.trim(),name=cName.value.trim()||'anonymous';
+  if(!message||!curPost)return;
+  cSend.disabled=true;cNote.textContent='posting...';
+  try{
+    await CherryDB.add('blog_comments',{post_id:curPost,name,message});
+    try{localStorage.setItem('tscNick',name)}catch(_){}
+    const empty=cList.querySelector('.c-empty');if(empty)empty.remove();
+    cList.appendChild(drawComment({name,message,created_at:new Date().toISOString()}));
+    cMsg.value='';cNote.textContent='posted ♡';tone(1200,.08);
+    cCount.textContent=`(${cList.querySelectorAll('.c-item').length})`;
+  }catch(e){console.warn('comments:',e.message);cNote.textContent='oops, it didn’t send. try again ♡'}
+  finally{cSend.disabled=false}
+};
+try{cName.value=localStorage.getItem('tscNick')||''}catch(_){}
 B.load().then(ps=>{
   posts=ps;
   list.innerHTML=posts.length?posts.map(p=>`<button class="post-link" data-id="${B.esc(p.id)}"><b>${B.esc(p.cover||'♡')} ${B.esc(p.title)}</b><small>${B.esc(B.label(p))}</small></button>`).join(''):'<div class="empty-note">nothing here yet</div>';

@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>write ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>write ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"><style>body.locked .owner-only{display:none!important}body:not(.locked) .locked-note{display:none}</style></head>
 <body class="blog-body">
 <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
-<header class="blog-hero"><h1 class="y2k-title" style="font-size:clamp(44px,7vw,76px)">write a post</h1><p>only the sweet cherry can publish from here ♡</p></header>
+<header class="blog-hero"><h1 class="y2k-title" style="font-size:clamp(44px,7vw,76px)">write a post</h1><p>only the sweet cherry can write + publish here ♡</p></header>
 
 <div class="editor-wrap">
   <aside style="display:grid;gap:20px">
@@ -30,14 +30,22 @@
       </div>
     </section>
 
-    <section class="window snowcap">
+    <section class="window snowcap owner-only">
       <div class="window-title">📂 my posts</div>
       <div class="ed-pad" style="padding-bottom:4px"><button class="btn hot" id="newBtn" style="width:100%">+ new post</button></div>
       <div class="post-list mini-list" id="list"></div>
     </section>
   </aside>
 
-  <main class="window snowcap">
+  <main class="window snowcap locked-note">
+    <div class="window-title">🔒 owner only</div>
+    <div class="ed-pad" style="padding:22px;line-height:1.6">
+      <p style="font-size:18px;font-weight:900;color:var(--cherry);margin:0 0 8px">This page is just for TheSweetCherry ♡</p>
+      <p style="margin:0">If you're a visitor: you can read and comment on posts on <a href="blog.html" style="color:var(--cherry);font-weight:900;text-decoration:underline">my blog</a>!</p>
+      <p style="margin:10px 0 0;font-size:12px;color:#5a6f92">(owner: connect your GitHub key on the left to unlock the editor)</p>
+    </div>
+  </main>
+  <main class="window snowcap owner-only">
     <div class="window-title" id="edTitle">✎ new post.txt</div>
     <div class="ed-pad" style="padding:16px">
       <label class="ed-field">title<input id="title" maxlength="120" placeholder="omg you guys..."></label>
@@ -128,6 +136,7 @@ async function connect(){
 function showConnected(){
   const on=!!(cfg.token&&cfg.branch);
   connectedBox.classList.toggle('hidden',!on);connectForm.classList.toggle('hidden',on);
+  document.body.classList.toggle('locked',!on);
   if(on)whoami.textContent=`connected to ${cfg.owner}/${cfg.repo} ♡`;
 }
 

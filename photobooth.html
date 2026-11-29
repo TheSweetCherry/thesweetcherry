@@ -5,13 +5,14 @@
   <section>
     <div class="laptop-stage">
       <img src="laptop.png" alt="pink y2k laptop">
-      <div class="camera-screen"><video id="video" autoplay playsinline muted></video><button class="btn hot" id="startCam">START CAMERA ♡</button><div class="countdown hidden" id="countdown"></div></div>
+      <div class="camera-screen"><video id="video" autoplay playsinline muted></video><button class="btn hot" id="startCam">START CAMERA ♡</button><div class="countdown hidden" id="countdown"></div><div class="flash" id="flash"></div></div>
     </div>
     <div class="shots"><div class="shot" id="s0"></div><div class="shot" id="s1"></div><div class="shot" id="s2"></div><div class="shot" id="s3"></div></div>
   </section>
   <aside class="window photo-panel">
     <div class="window-title">choose your strip ✦</div>
-    <p style="font-size:12px">Take four photos, then pick a strip ♡ (you can switch after too)</p>
+    <p style="font-size:12px">Pick your photo style, take four photos, then pick a strip ♡ (you can switch both after too)</p>
+    <div class="mode-row"><span>photo style:</span><button class="mode-btn" data-mode="color">📷 color</button><button class="mode-btn" data-mode="bw">🖤 black &amp; white</button></div>
     <div class="frame-grid" id="frameGrid"></div>
     <canvas class="output-canvas" id="out" width="560" height="1500"></canvas>
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><button class="btn" id="takeAgain">TAKE 4 PICS</button><button class="btn hot" id="savePhoto">SAVE PIC ↓</button></div>

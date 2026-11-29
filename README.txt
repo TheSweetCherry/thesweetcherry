@@ -14,7 +14,7 @@ PAGES
 
 HOW TO PUT IT ON GITHUB
 1. In your repo, replace the old files with these. You can delete the old images in assets/images that aren't in this zip (pink-leopard, home-sequin, quiz-glitter...).
-2. Upload EVERYTHING in this folder (keep the assets/ folder structure). Don't upload the zip itself.
+2. Upload EVERYTHING in this folder (all files sit side by side, no folders). Don't upload the zip itself.
 3. Wait ~1 minute for GitHub Pages to update.
 
 HOW TO BLOG

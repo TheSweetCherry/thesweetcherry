@@ -163,8 +163,17 @@
 
 <script src="common.js"></script><script src="blog.js"></script><script>
 /* daily cherry */
-const fortunes=["a cozy surprise is on its way to you ❄","your next favorite memory hasn't happened yet ♡","you are entering a very cute (and very warm) chapter","today is a hot-cocoa-and-a-little-treat day","something confusing will make sense before the first snow","say yes to something unexpected this season","wear the fluffy boots. trust me ✦","someone is thinking about you right now ♡"];
-pickCherry.onclick=()=>{const k=new Date().toDateString();let s=null;try{s=JSON.parse(localStorage.getItem('tscFortune2')||'null')}catch(_){}if(!s||s.k!==k){let n=[...k].reduce((a,c)=>a+c.charCodeAt(0),0);s={k,m:fortunes[n%fortunes.length]};try{localStorage.setItem('tscFortune2',JSON.stringify(s))}catch(_){}}fortune.textContent=s.m;tone(1080,.1)};
+const fortunes=[
+"a cozy surprise is on its way to you ❄","your next favorite memory hasn't happened yet ♡","today is a hot-cocoa-and-a-little-treat day ☕","wear the fluffy boots. trust me ✦","someone is thinking about you right now ♡",
+"you deserve a blanket, a movie and zero plans 🎬","the snow is falling just for you today ❄","your glow-up era starts this winter ✨","say yes to the holiday party 🎄","a sweet message is coming your way 💌",
+"you are somebody's favorite person ♡","make a wish on the first snowflake you see ❄","this is your sign to wear the sparkly top ✦","drink some water, then a peppermint latte ☕","good things are wrapped up and waiting for you 🎁",
+"let it snow, let it glow ✨","your laugh is someone's favorite sound ♡","bake the cookies. eat the cookies. 🍪","new year, same iconic you 🥂","the universe says: take the nap 😴",
+"a little kindness will come back to you twice ♡","you're the main character of this winter ❄","text the friend you've been missing 📱","you're doing better than you think ✦","cozy socks = instant happiness 🧦",
+"twinkle lights make everything better 🎄","your hard work is about to pay off 💖","someone will compliment your outfit today 💅","snow day energy: slow down + enjoy ❄","you are allowed to rest ♡",
+"save the last candy cane for yourself 🍬","an unexpected plan will turn into the best night ✨","be your own warm fuzzy feeling ♡","the cutest chapter is just starting 📖","hot cocoa fixes most things ☕",
+"you sparkle brighter than the tree 🎄","something you lost will turn up soon 🔍","dance around your room to your favorite song 🎶","this winter you choose YOU ♡","a snowflake is one-of-a-kind — just like you ❄"];
+let lastFortune=-1;
+pickCherry.onclick=()=>{let n;do{n=Math.floor(Math.random()*fortunes.length)}while(n===lastFortune&&fortunes.length>1);lastFortune=n;fortune.textContent=fortunes[n];fortune.classList.remove('pop');void fortune.offsetWidth;fortune.classList.add('pop');pickCherry.textContent='pick another ✦';tone(1080+Math.random()*200,.1)};
 
 /* wallpaper (display properties) */
 (()=>{let saved='snow';try{saved=localStorage.getItem('tscWall')||'snow'}catch(_){}
@@ -199,9 +208,9 @@ const COMMENTS_API=SUPABASE_URL+'/rest/v1/comments';
 function addMsg(a){const d=document.createElement('div');d.className='msg mine';const w=document.createElement('div');w.className='msg-who';w.textContent=a.name||'anonymous';d.append(w,document.createTextNode(a.message||''));messages.appendChild(d)}
 async function loadComments(){
   try{
-    const r=await fetch(COMMENTS_API+'?select=id,name,message,created_at&order=created_at.asc&limit=30',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});
+    const r=await fetch(COMMENTS_API+'?select=id,name,message,created_at&order=created_at.desc&limit=40',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});
     if(!r.ok)throw new Error('Could not load comments');
-    (await r.json()).forEach(addMsg);messages.scrollTop=messages.scrollHeight;
+    (await r.json()).reverse().forEach(addMsg);messages.scrollTop=messages.scrollHeight;
   }catch(e){console.warn('CherryChat:',e.message)}
 }
 loadComments();

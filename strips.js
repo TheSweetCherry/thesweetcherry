@@ -203,19 +203,75 @@ grid.onclick = e => { const b = e.target.closest('[data-frame]'); if (!b) return
 
 /* ---------- camera ---------- */
 const wait = ms => new Promise(r => setTimeout(r, ms));
+let raw = [], mode = localStorage.getItem('tscPhotoMode') || 'color', busy = false;
+
+/* little sounds made in code */
+let sac = null;
+function sfx() { if (!sac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; sac = new A() } sac.resume(); return sac }
+function beep(f, d = .09, v = .12, type = 'sine') { const a = sfx(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .02) }
+function shutter() {
+  const a = sfx(); if (!a) return; const t = a.currentTime;
+  const buf = a.createBuffer(1, a.sampleRate * .2, a.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  [[0, .05, .5, 2500], [.07, .07, .35, 1500]].forEach(([at, dur, vol, f]) => { const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); s.buffer = buf; fl.type = 'highpass'; fl.frequency.value = f; g.gain.setValueAtTime(vol, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur); s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t + at); s.stop(t + at + dur + .02) });
+  const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + .08); g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.0001, t + .1); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .12);
+}
+
+/* black & white vintage look */
+function processed(c) {
+  if (mode !== 'bw') return c;
+  if (c._bw) return c._bw;
+  const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d');
+  x.drawImage(c, 0, 0); const im = x.getImageData(0, 0, o.width, o.height), p = im.data, W2 = o.width / 2, H2 = o.height / 2, maxD = Math.hypot(W2, H2);
+  for (let i = 0; i < p.length; i += 4) {
+    const px = (i / 4) % o.width, py = Math.floor(i / 4 / o.width);
+    let v = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11;
+    v = (v - 128) * 1.18 + 132;                                   // contrast
+    v += (Math.random() - .5) * 26;                               // film grain
+    v *= 1 - .35 * Math.pow(Math.hypot(px - W2, py - H2) / maxD, 2); // soft vignette
+    p[i] = p[i + 1] = p[i + 2] = Math.max(0, Math.min(255, v));
+  }
+  x.putImageData(im, 0, 0); c._bw = o; return o;
+}
+function refreshShots() {
+  pics = raw.map(processed);
+  pics.forEach((c, i) => { const box = $('s' + i); box.innerHTML = ''; const im = new Image(); im.src = c.toDataURL('image/jpeg', .8); box.appendChild(im) });
+}
+function setMode(m) {
+  mode = m; try { localStorage.setItem('tscPhotoMode', m) } catch (_) {}
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  video.classList.toggle('bw', m === 'bw');
+  refreshShots(); render();
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode); beep(900, .05) });
+
 async function camera() {
   try { if (!stream) { stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); video.srcObject = stream } $('startCam').classList.add('hidden'); await sequence() }
   catch (e) { alert('Please allow camera access so the photobooth can take your pictures ♡') }
 }
-async function count() { const c = $('countdown'); c.classList.remove('hidden'); for (let n = 3; n >= 1; n--) { c.textContent = n; tone(670, .05); await wait(550) } c.textContent = '✦'; await wait(200); c.classList.add('hidden') }
+function say(big, small = '') { const c = $('countdown'); c.classList.remove('hidden'); c.innerHTML = `<div><b>${big}</b>${small ? `<small>${small}</small>` : ''}</div>` }
+function flash() { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go') }
 function snap(i) {
   const c = document.createElement('canvas'); c.width = 640; c.height = 480; const x = c.getContext('2d');
-  x.translate(640, 0); x.scale(-1, 1); x.drawImage(video, 0, 0, 640, 480); pics[i] = c;
-  const im = new Image(); im.src = c.toDataURL(); const box = $('s' + i); box.innerHTML = ''; box.appendChild(im);
+  x.translate(640, 0); x.scale(-1, 1); x.drawImage(video, 0, 0, 640, 480); raw[i] = c; refreshShots();
+  $('s' + i).classList.remove('pop'); void $('s' + i).offsetWidth; $('s' + i).classList.add('pop');
 }
-async function sequence() { pics = []; for (let i = 0; i < 4; i++) { await count(); snap(i); tone(1180, .05); render(); await wait(360) } render() }
+async function sequence() {
+  if (busy) return; busy = true; $('takeAgain').disabled = true;
+  raw = []; pics = []; for (let i = 0; i < 4; i++) $('s' + i).innerHTML = ''; render();
+  say('GET READY!', '4 photos coming up ✦ strike a pose'); [523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .15, .1), k * 140)); await wait(2200);
+  for (let i = 0; i < 4; i++) {
+    say(`PHOTO ${i + 1}`, `of 4 ♡ ${['smile!', 'pose!', 'silly face!', 'cute again!'][i]}`); beep(880, .08, .08); await wait(1100);
+    for (let n = 3; n >= 1; n--) { say(n); beep(n === 1 ? 990 : 660, .1); await wait(700) }
+    $('countdown').classList.add('hidden'); flash(); shutter(); snap(i); render();
+    await wait(i < 3 ? 700 : 500);
+  }
+  say('ALL DONE! ♡', 'pick your strip →'); [784, 988, 1175, 1568].forEach((f, k) => setTimeout(() => beep(f, .14, .1, 'triangle'), k * 110));
+  await wait(1500); $('countdown').classList.add('hidden');
+  busy = false; $('takeAgain').disabled = false; render();
+}
 $('startCam').onclick = camera;
 $('takeAgain').onclick = async () => { if (!stream) await camera(); else await sequence() };
+setMode(mode);
 $('savePhoto').onclick = () => { if (!pics.length) return alert('Take your photos first!'); const a = document.createElement('a'); a.download = 'thesweetcherry-photostrip.png'; a.href = out.toDataURL(); a.click() };
 if (!STRIPS[frame]) frame = 'leopard';
 drawThumbs(); render();

@@ -156,3 +156,6 @@ body.home-body[data-wall="leopard"]{background:linear-gradient(rgba(20,35,74,.25
 body.home-body[data-wall="glitter"]{background:url('icy-glitter.jpg') center/600px auto repeat fixed}
 body.home-body[data-wall="plaid"]{background:var(--tartan);background-attachment:fixed}
 body.home-body[data-wall="snow"] .home-shell{box-shadow:0 0 0 5px #fff,0 0 0 9px #9cc5f3,0 0 34px rgba(255,255,255,.9)}
+
+.daily-fortune.pop{animation:fortunePop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fortunePop{from{transform:scale(.7);opacity:0}}
