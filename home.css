@@ -159,3 +159,8 @@ body.home-body[data-wall="snow"] .home-shell{box-shadow:0 0 0 5px #fff,0 0 0 9px
 
 .daily-fortune.pop{animation:fortunePop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes fortunePop{from{transform:scale(.7);opacity:0}}
+
+.nb-thumb{float:right;margin:2px 0 8px 12px;padding:6px 6px 14px;background:#fff;box-shadow:3px 4px 0 rgba(20,35,74,.22);transform:rotate(3deg);position:relative}
+.nb-thumb:before{content:"";position:absolute;left:50%;top:-9px;width:52px;height:16px;transform:translateX(-50%) rotate(-5deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px),#f5a8c6;opacity:.9}
+.nb-thumb img{display:block;width:120px;height:120px;object-fit:cover}
+@media(max-width:600px){.nb-thumb img{width:84px;height:84px}}

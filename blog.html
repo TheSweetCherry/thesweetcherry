@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>my blog ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>my blog ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="scrapbook.css"></head>
 <body class="blog-body">
 <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 <header class="blog-hero">
@@ -32,10 +32,7 @@ const B=CherryBlog;
 function show(id){
   const p=posts.find(x=>x.id===id)||posts[0];
   if(!p){view.innerHTML='<div class="empty-note">no posts yet... check back soon ♡</div>';return}
-  view.innerHTML=`<div class="post-cover">${B.esc(p.cover||'')}</div>
-    <div class="blog-date">${B.esc(B.label(p))}${p.mood?`<span class="blog-mood">mood: ${B.esc(p.mood)}</span>`:''}</div>
-    <h2>${B.esc(p.title)}</h2>
-    <div class="post-body">${B.clean(p.html)}</div>`;
+  view.innerHTML=B.renderPost(p);view.classList.toggle('is-sb',p.layout==='scrapbook');
   viewTitle.textContent='✎ '+p.title+'.txt';
   document.title=p.title+' ✎ TheSweetCherry';
   list.querySelectorAll('.post-link').forEach(b=>b.classList.toggle('on',b.dataset.id===p.id));
@@ -75,7 +72,7 @@ cSend.onclick=async()=>{
 try{cName.value=localStorage.getItem('tscNick')||''}catch(_){}
 B.load().then(ps=>{
   posts=ps;
-  list.innerHTML=posts.length?posts.map(p=>`<button class="post-link" data-id="${B.esc(p.id)}"><b>${B.esc(p.cover||'♡')} ${B.esc(p.title)}</b><small>${B.esc(B.label(p))}</small></button>`).join(''):'<div class="empty-note">nothing here yet</div>';
+  list.innerHTML=posts.length?posts.map(p=>{const c=B.coverOf(p);return `<button class="post-link${c?' has-thumb':''}" data-id="${B.esc(p.id)}">${c?`<img class="pthumb" src="${B.esc(c)}" alt="">`:''}<span><b>${B.esc(p.cover||'♡')} ${B.esc(p.title)}</b><small>${B.esc(B.label(p))}</small></span></button>`}).join(''):'<div class="empty-note">nothing here yet</div>';
   show(decodeURIComponent(location.hash.slice(1)));
 });
 list.onclick=e=>{const b=e.target.closest('.post-link');if(!b)return;location.hash=encodeURIComponent(b.dataset.id)};

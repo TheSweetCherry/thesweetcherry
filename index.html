@@ -183,7 +183,8 @@ function showPost(){
   const p=posts[pi];
   if(!p){latestPost.innerHTML='<div class="empty-note">no posts yet... check back soon ♡</div>';postNum.textContent='0/0';return}
   const t=CherryBlog.text(p.html);
-  latestPost.innerHTML=`<div class="blog-date">${CherryBlog.esc(CherryBlog.label(p))}${p.mood?`<span class="blog-mood">mood: ${CherryBlog.esc(p.mood)}</span>`:''}</div>
+  const cv=CherryBlog.coverOf(p);
+  latestPost.innerHTML=(cv?`<a class="nb-thumb" href="blog.html#${encodeURIComponent(p.id)}"><img src="${CherryBlog.esc(cv)}" alt=""></a>`:'')+`<div class="blog-date">${CherryBlog.esc(CherryBlog.label(p))}${p.mood?`<span class="blog-mood">mood: ${CherryBlog.esc(p.mood)}</span>`:''}</div>
     <h3>${CherryBlog.esc(p.cover||'')} ${CherryBlog.esc(p.title)}</h3>
     <p>${CherryBlog.esc(t.length>230?t.slice(0,230)+'...':t)}</p>
     <a class="read-all" href="blog.html#${encodeURIComponent(p.id)}">read all! ▶</a>`;

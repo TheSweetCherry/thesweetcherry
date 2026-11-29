@@ -338,3 +338,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 .c-form{display:grid;gap:7px;margin-top:12px}
 .c-form input,.c-form textarea{padding:9px;border:2px inset #fff;background:#fff;font-size:14px;width:100%;resize:vertical}
 .c-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#5a6f92}
+
+.post-view.is-sb{padding:14px;background:#eef4fd}
+.post-link.has-thumb{display:flex;gap:10px;align-items:center}
+.pthumb{width:54px;height:54px;flex:none;object-fit:cover;border:3px solid #fff;box-shadow:2px 2px 0 rgba(20,35,74,.2);transform:rotate(-3deg)}

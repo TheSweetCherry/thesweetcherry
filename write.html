@@ -1,4 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>write ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"><style>body.locked .owner-only{display:none!important}body:not(.locked) .locked-note{display:none}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>write ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="scrapbook.css"><style>
+.sb-ed{margin-top:14px;padding:12px 14px;border:2px dashed #b9cbe8;border-radius:12px;background:#f6f9ff}
+.sb-ed h4{margin:12px 0 6px;color:var(--cherry);font-size:14px}.sb-ed h4 small{font-weight:400;color:#5a6f92;font-size:11px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{background:#fff;border:2px solid #cddcf3;border-radius:10px;padding:8px;display:grid;gap:6px;text-align:center;font-size:12px}
+.slot .ph{aspect-ratio:1;display:grid;place-items:center;background:#eef4fd;border-radius:6px;overflow:hidden;color:#5a6f92;font-weight:900;cursor:pointer}
+.slot .ph img{width:100%;height:100%;object-fit:cover}
+.slot input{padding:6px;border:2px inset #fff;font-size:12px;width:100%}
+.slot .btns{display:flex;gap:4px;justify-content:center}.slot .btns button{padding:4px 8px;font-size:11px}
+.vid-row{display:flex;gap:6px;flex-wrap:wrap}.vid-row input{flex:1;min-width:200px;padding:9px;border:2px inset #fff;font-size:14px}.vid-row .btn{padding:6px 10px;font-size:12px}
+.vid-preview{margin-top:8px;max-width:420px}.vid-preview .vbox.tt{max-width:260px}
+.notes-ed{display:grid;grid-template-columns:1fr 1fr;gap:6px}.notes-ed input{padding:8px;border:2px inset #fff;font-size:13px;width:100%}
+.sb-ed.notebook .sb-ed-part{display:none}
+@media(max-width:600px){.slots,.notes-ed{grid-template-columns:1fr}}
+body.locked .owner-only{display:none!important}body:not(.locked) .locked-note{display:none}
 .site-form fieldset{border:2px dashed #b9cbe8;border-radius:10px;padding:10px 12px;margin:0 0 12px}.site-form legend{font-weight:900;color:var(--cherry);padding:0 6px}.site-form textarea{font-family:inherit;line-height:1.5}.hint-top{margin:0 0 12px;font-size:13px}</style></head>
 <body class="blog-body">
 <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
@@ -79,6 +93,31 @@
       </div>
       <div class="rich" id="body" contenteditable="true" data-placeholder="hii guys!! ♡ write your post here..."></div>
       <input type="file" id="imgFile" accept="image/*" class="hidden">
+
+      <div class="sb-ed">
+        <div class="ed-row" style="grid-template-columns:1fr 1fr">
+          <label class="ed-field">page style<select id="layoutSel"><option value="scrapbook">✨ scrapbook page</option><option value="notebook">📓 simple notebook</option></select></label>
+          <label class="ed-field">writing font<select id="fontSel"></select></label>
+        </div>
+        <div class="sb-ed-part" id="photoPart">
+          <h4>📸 photos <small>(up to 3: the first one is your cover photo on the home page)</small></h4>
+          <div class="slots" id="slots"></div>
+        </div>
+        <h4>🎬 video <small>(optional)</small></h4>
+        <div class="vid-row"><input id="vidLink" placeholder="paste a YouTube or TikTok link"><button class="btn ice" id="vidUpload" type="button">⬆ upload a short clip</button><button class="btn" id="vidRemove" type="button">remove</button></div>
+        <div id="vidPreview" class="vid-preview"></div>
+        <div class="sb-ed-part" id="notePart">
+          <h4>📝 sticky notes <small>(optional, keep them short and cute)</small></h4>
+          <div class="notes-ed">
+            <input class="note-in" maxlength="90" placeholder="note 1: top corner (e.g. the coziest drink of winter ♡)">
+            <input class="note-in" maxlength="90" placeholder="note 2: between photos">
+            <input class="note-in" maxlength="90" placeholder="note 3: under the photos">
+            <input class="note-in" maxlength="90" placeholder="note 4: bottom of the page">
+          </div>
+        </div>
+        <input type="file" id="slotFile" accept="image/*" class="hidden">
+        <input type="file" id="vidFile" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" class="hidden">
+      </div>
       <div class="ed-actions">
         <button class="btn hot" id="publish">✦ PUBLISH</button>
         <button class="btn" id="saveDraft">save draft</button>
@@ -124,7 +163,7 @@
   </main>
 </div>
 
-<div class="modal-bg hidden" id="prevModal"><div class="window modal" style="width:min(820px,94vw)">
+<div class="modal-bg hidden" id="prevModal"><div class="window modal" style="width:min(1040px,96vw)">
   <div class="window-title">preview ♡ <button class="btn modal-close" id="closePrev">X</button></div>
   <article class="post-view" id="prevView"></article>
 </div></div>
@@ -196,20 +235,47 @@ function renderList(){
   ];
   list.innerHTML=rows.length?rows.map(({p,tag})=>`<button class="post-link${p.id===current?' on':''}" data-id="${B.esc(p.id)}"><b>${B.esc(p.cover||'♡')} ${B.esc(p.title||'(untitled)')}${tag}</b><small>${B.esc(B.label(p))}</small></button>`).join(''):'<div class="empty-note">no posts yet ♡</div>';
 }
+/* ---------- scrapbook extras: layout, font, photos, video, notes ---------- */
+let curPhotos=[null,null,null],curVideo=null,pendingVideo=null,slotTarget=0;
+fontSel.innerHTML=B.FONTS.map(f=>`<option value="${f.id}">${f.n}</option>`).join('');B.loadFonts();
+function applyFont(){const f=B.fontOf(fontSel.value);body.style.fontFamily=f.css;body.style.fontSize=f.size+'px'}
+function applyLayout(){document.querySelector('.sb-ed').classList.toggle('notebook',layoutSel.value!=='scrapbook')}
+function drawSlots(){slots.innerHTML=curPhotos.map((p,i)=>`<div class="slot"><div class="ph" data-i="${i}">${p?`<img src="${B.esc(p.src)}" alt="">`:'+ add photo'}</div><input data-cap="${i}" maxlength="40" placeholder="caption (optional)" value="${p?B.esc(p.cap||''):''}"${p?'':' disabled'}><div class="btns">${p?`<button type="button" class="btn" data-ch="${i}">change</button><button type="button" class="btn" data-rm="${i}">remove</button>`:''}</div></div>`).join('')}
+slots.onclick=e=>{const t=e.target;const i=t.closest('[data-i]')?.dataset.i??t.dataset.ch;if(i!==undefined){slotTarget=+i;slotFile.click();return}if(t.dataset.rm!==undefined){curPhotos[+t.dataset.rm]=null;drawSlots();autosave()}};
+slots.oninput=e=>{const i=e.target.dataset.cap;if(i!==undefined&&curPhotos[i]){curPhotos[i].cap=e.target.value;autosave()}};
+slotFile.onchange=async()=>{const f=slotFile.files[0];slotFile.value='';if(!f)return;say('shrinking your photo...');const src=await shrink(f,1100);curPhotos[slotTarget]={src,cap:(curPhotos[slotTarget]||{}).cap||''};drawSlots();autosave();say('photo added ♡ it uploads when you publish')};
+function drawVideo(){vidPreview.innerHTML=curVideo?B.videoHTML(curVideo):'';vidRemove.classList.toggle('hidden',!curVideo)}
+vidLink.addEventListener('change',()=>{const v=vidLink.value.trim();if(!v){curVideo=null;drawVideo();autosave();return}
+  const p=B.parseVideo(v);if(!p){say(/vm\.tiktok|vt\.tiktok/.test(v)?'that’s a short TikTok link: open the video in your browser and copy the full link (with /video/ in it)':'that doesn’t look like a YouTube or TikTok video link',true);return}
+  curVideo=p;pendingVideo=null;drawVideo();autosave();say('video added ♡')});
+vidUpload.onclick=()=>vidFile.click();
+vidFile.onchange=()=>{const f=vidFile.files[0];vidFile.value='';if(!f)return;
+  if(f.size>20*1024*1024)return say(`that clip is ${(f.size/1048576).toFixed(0)} MB: the limit is 20 MB. Try a shorter clip, or upload it to YouTube/TikTok and paste the link`,true);
+  pendingVideo=f;curVideo={kind:'file',src:URL.createObjectURL(f),name:f.name};vidLink.value='';drawVideo();autosave();say('clip added ♡ it uploads when you publish (keep this page open until then)')};
+vidRemove.onclick=()=>{curVideo=null;pendingVideo=null;vidLink.value='';drawVideo();autosave()};
+document.querySelectorAll('.note-in').forEach(el=>el.addEventListener('input',autosave));
+[layoutSel,fontSel].forEach(el=>el.addEventListener('change',()=>{applyFont();applyLayout();autosave()}));
+
 function fill(p){
   if(window.siteMain&&!siteMain.classList.contains('hidden'))closeSite.onclick();
   current=p.id;isPublished=published.some(x=>x.id===p.id);
   title.value=p.title||'';date.value=p.date||today();mood.value=p.mood||'';cover.value=p.cover||'🍒';
   body.innerHTML=B.clean(p.html||'');
+  layoutSel.value=p.layout||'notebook';fontSel.value=p.font||(p.layout==='scrapbook'?'caveat':'classic');applyFont();applyLayout();
+  curPhotos=[0,1,2].map(i=>(p.photos||[])[i]?{...p.photos[i]}:null);drawSlots();
+  curVideo=p.video||null;pendingVideo=null;
+  if(curVideo&&curVideo.kind==='file'&&/^blob:/.test(curVideo.src||'')){curVideo=null;say('your uploaded clip was lost when the page closed: please add it again',true)}
+  vidLink.value=curVideo&&curVideo.kind!=='file'?(curVideo.kind==='youtube'?'https://youtu.be/'+curVideo.id:'https://www.tiktok.com/video/'+curVideo.id):'';drawVideo();
+  document.querySelectorAll('.note-in').forEach((el,i)=>el.value=(p.notes||[])[i]||'');
   edTitle.textContent='✎ '+(p.title||'new post')+'.txt';
   del.classList.toggle('hidden',!isPublished&&!drafts[p.id]);
   renderList();
 }
 function gather(){
   const old=published.find(x=>x.id===current)||{};
-  return{id:current,title:title.value.trim(),date:date.value||today(),mood:mood.value.trim(),cover:cover.value,html:B.clean(body.innerHTML),published:true,...(old.dateLabel&&old.date===date.value?{dateLabel:old.dateLabel}:{})};
+  return{id:current,title:title.value.trim(),date:date.value||today(),mood:mood.value.trim(),cover:cover.value,html:B.clean(body.innerHTML),published:true,layout:layoutSel.value,font:fontSel.value,photos:curPhotos.filter(Boolean).map(x=>({src:x.src,cap:(x.cap||'').trim()})),video:curVideo?{...curVideo}:null,notes:[...document.querySelectorAll('.note-in')].map(el=>el.value.trim()),...(old.dateLabel&&old.date===date.value?{dateLabel:old.dateLabel}:{})};
 }
-function newPost(){fill({id:'post-'+Date.now().toString(36),date:today(),cover:'🍒',html:''});title.focus();say('new post ♡ drafts save automatically on this device')}
+function newPost(){fill({id:'post-'+Date.now().toString(36),date:today(),cover:'🍒',html:'',layout:'scrapbook',font:'caveat'});title.focus();say('new post ♡ drafts save automatically on this device')}
 let saveT;
 function autosave(){clearTimeout(saveT);saveT=setTimeout(()=>{const p=gather();if(!p.title&&!B.text(p.html))return;drafts[current]=p;if(!LS.set('tscDrafts',drafts))say('draft too big to save on this device (big pictures?) — publish soon!',true);else say('draft saved on this device ✓');edTitle.textContent='✎ '+(p.title||'new post')+'.txt';renderList()},600)}
 ['input','change'].forEach(ev=>{[title,date,mood,cover].forEach(el=>el.addEventListener(ev,autosave));body.addEventListener(ev,autosave)});
@@ -251,10 +317,10 @@ async function writePosts(mutate,message){
 publish.onclick=async()=>{
   const p=gather();
   if(!p.title)return say('give your post a title first ♡',true);
-  if(!B.text(p.html)&&!/<img/i.test(p.html))return say('your post is empty!',true);
+  if(!B.text(p.html)&&!/<img/i.test(p.html)&&!p.photos.length&&!p.video)return say('your post is empty!',true);
   if(!(cfg.token&&cfg.branch))return say('connect your GitHub key first (top left) — or use “download posts.json” below',true);
   const nice=published.some(x=>x.id===p.id)?p.id:slug(p.title)+'-'+p.date.replace(/-/g,'').slice(2);
-  publish.disabled=true;
+  publish.disabled=true;clearTimeout(saveT);
   try{
     // upload pictures that are still inside the post
     const holder=document.createElement('div');holder.innerHTML=p.html;
@@ -265,15 +331,30 @@ publish.onclick=async()=>{
       await putFile(path,imgs[i].src.split(',')[1],null,'blog picture: '+p.title);
       imgs[i].setAttribute('src',path);
     }
-    const final={...p,id:nice,html:holder.innerHTML};
+    // upload scrapbook photos
+    const photos=[];const localPhotos=p.photos.map(x=>({...x}));
+    for(let i=0;i<p.photos.length;i++){const ph={...p.photos[i]};
+      if(/^data:/.test(ph.src)){say(`uploading photo ${i+1} of ${p.photos.length}...`);const path=`assets/blog/${nice}-photo${i}-${Date.now().toString(36)}.jpg`;await putFile(path,ph.src.split(',')[1],null,'blog photo: '+p.title);ph.src=path}
+      photos.push(ph)}
+    // upload a video clip
+    let video=p.video;
+    if(video&&video.kind==='file'&&/^blob:/.test(video.src)){
+      if(!pendingVideo)throw new Error('the video clip needs to be added again');
+      say('uploading your video clip... (this can take a minute)');
+      const ext=(pendingVideo.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
+      const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(pendingVideo)});
+      const path=`assets/blog/${nice}-video-${Date.now().toString(36)}.${ext==='quicktime'?'mov':ext}`;
+      await putFile(path,b64,null,'blog video: '+p.title);video={kind:'file',src:path};pendingVideo=null;
+    }
+    const final={...p,id:nice,html:holder.innerHTML,photos,video};
     say('publishing...');
     const data=await writePosts(list=>[final,...list.filter(x=>x.id!==p.id&&x.id!==nice)],'blog: '+p.title);
     // local copy (with pictures inline) so it shows on your blog right away
-    const local=JSON.parse(JSON.stringify(data));const lp=local.posts.find(x=>x.id===nice);if(lp)lp.html=p.html;B.remember(local);
-    delete drafts[p.id];LS.set('tscDrafts',drafts);
+    const local=JSON.parse(JSON.stringify(data));const lp=local.posts.find(x=>x.id===nice);if(lp){lp.html=p.html;lp.photos=localPhotos}B.remember(local);
+    clearTimeout(saveT);delete drafts[p.id];delete drafts[nice];LS.set('tscDrafts',drafts);
     published=data.posts;current=nice;isPublished=true;
-    fill(final);body.innerHTML=B.clean(p.html);
-    say('published!! ♡ it’s live on your blog now (other people may need ~1 minute while GitHub updates)');
+    fill(final);body.innerHTML=B.clean(p.html);curPhotos=[0,1,2].map(i=>localPhotos[i]||null);drawSlots();
+    clearTimeout(saveT);say('published!! ♡ it’s live on your blog now (other people may need ~1 minute while GitHub updates)');
     tone(1300,.15);
   }catch(e){say('couldn’t publish: '+e.message,true)}
   finally{publish.disabled=false}
@@ -290,7 +371,7 @@ del.onclick=async()=>{
   newPost();say('deleted ♡');
 };
 saveDraft.onclick=()=>{const p=gather();drafts[current]=p;LS.set('tscDrafts',drafts)?say('draft saved on this device ✓'):say('draft too big to save here — publish it',true);renderList()};
-preview.onclick=()=>{const p=gather();prevView.innerHTML=`<div class="post-cover">${B.esc(p.cover)}</div><div class="blog-date">${B.esc(B.label(p))}${p.mood?`<span class="blog-mood">mood: ${B.esc(p.mood)}</span>`:''}</div><h2>${B.esc(p.title||'(untitled)')}</h2><div class="post-body">${p.html}</div>`;prevModal.classList.remove('hidden')};
+preview.onclick=()=>{const p=gather();prevView.innerHTML=B.renderPost({...p,title:p.title||'(untitled)'});prevView.classList.toggle('is-sb',p.layout==='scrapbook');prevModal.classList.remove('hidden')};
 closePrev.onclick=()=>prevModal.classList.add('hidden');prevModal.onclick=e=>{if(e.target===prevModal)prevModal.classList.add('hidden')};
 download.onclick=e=>{
   e.preventDefault();const p=gather();
