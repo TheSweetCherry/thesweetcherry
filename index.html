@@ -25,7 +25,7 @@
       <aside class="left-rail">
         <section class="window xp daily-box">
           <div class="window-title"><span>🍒 daily cherry</span><i class="ctrls"><u>_</u><u>□</u><u>×</u></i></div>
-          <div><img class="daily-cherry" src="assets/gifs/daily-cherry.gif" alt="sparkly cherries"><img class="daily-spark" src="assets/images/sparkles.jpg" alt=""></div>
+          <div><img class="daily-cherry" src="daily-cherry.gif" alt="sparkly cherries"><img class="daily-spark" src="sparkles.jpg" alt=""></div>
           <div class="daily-fortune" id="fortune">click below to pick today's message ♡</div>
           <button class="btn daily-button" id="pickCherry">pick my cherry ✦</button>
         </section>
@@ -125,7 +125,7 @@
               <div class="flip-screen">
                 <div class="fs-bar"><span>▮▮▮▯</span><span id="phoneTime">8:00</span><span>🔋</span></div>
                 <div class="fs-head">Great Games!</div>
-                <a class="fs-game" id="phoneGame" href="games.html"><img id="phoneImg" src="assets/images/game-dressup.jpg" alt=""><b id="phoneName">Winter Dress Up</b></a>
+                <a class="fs-game" id="phoneGame" href="games.html"><img id="phoneImg" src="game-dressup.jpg" alt=""><b id="phoneName">Winter Dress Up</b></a>
                 <div class="fs-dots" id="phoneDots"></div>
               </div>
             </div>
@@ -236,7 +236,7 @@ comment.addEventListener('keydown',e=>{if(e.key==='Enter')send.click()});
 })();
 
 /* my phone: browse the games */
-(()=>{const G=[["Winter Dress Up","dressup.html","assets/images/game-dressup.jpg"],["Get Ready With Me","makeover.html","assets/images/game-makeover.jpg"],["Cherry Nail Salon","nails.html","assets/images/game-nails.jpg"]];let g=0;
+(()=>{const G=[["Winter Dress Up","dressup.html","game-dressup.jpg"],["Get Ready With Me","makeover.html","game-makeover.jpg"],["Cherry Nail Salon","nails.html","game-nails.jpg"]];let g=0;
  const draw=()=>{phoneName.textContent=G[g][0];phoneGame.href=phOk.href=G[g][1];phoneImg.src=G[g][2];phoneDots.innerHTML=G.map((_,i)=>`<i class="${i===g?'on':''}"></i>`).join('')};
  phPrev.onclick=()=>{g=(g+G.length-1)%G.length;draw();tone(900,.04)};phNext.onclick=()=>{g=(g+1)%G.length;draw();tone(1100,.04)};
  draw();setInterval(()=>{if(!document.hidden){g=(g+1)%G.length;draw()}},5000);})();

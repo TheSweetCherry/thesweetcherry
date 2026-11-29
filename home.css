@@ -8,8 +8,8 @@
   radial-gradient(ellipse 16% 4% at 45% 34%,rgba(255,255,255,.6),transparent),
   radial-gradient(circle,#fff 0 1.4px,transparent 2px) 0 0/46px 50px,
   linear-gradient(#4f8fe0 0%,#8fbdf2 45%,#d7e9fc 85%)}
-.desktop[data-wall="leopard"],.mscreen[data-wall="leopard"]{background:url('assets/images/blue-leopard.jpg') center/700px auto}
-.desktop[data-wall="glitter"],.mscreen[data-wall="glitter"]{background:url('assets/images/icy-glitter.jpg') center/520px auto}
+.desktop[data-wall="leopard"],.mscreen[data-wall="leopard"]{background:url('blue-leopard.jpg') center/700px auto}
+.desktop[data-wall="glitter"],.mscreen[data-wall="glitter"]{background:url('icy-glitter.jpg') center/520px auto}
 .desktop[data-wall="plaid"],.mscreen[data-wall="plaid"]{background:var(--tartan)}
 .mscreen[data-wall]{background-size:auto;background-position:center}
 .mscreen[data-wall="leopard"]{background-size:240px auto}.mscreen[data-wall="glitter"]{background-size:200px auto}
@@ -152,7 +152,7 @@ body.home-body[data-wall="snow"]{background:
   radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 0 0/40px 44px,
   radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.8px) 20px 22px/56px 50px,
   linear-gradient(#4f8fe0 0%,#9cc5f3 55%,#eef5ff 100%) fixed}
-body.home-body[data-wall="leopard"]{background:linear-gradient(rgba(20,35,74,.25),rgba(20,35,74,.25)),url('assets/images/blue-leopard.jpg') center/900px auto repeat fixed}
-body.home-body[data-wall="glitter"]{background:url('assets/images/icy-glitter.jpg') center/600px auto repeat fixed}
+body.home-body[data-wall="leopard"]{background:linear-gradient(rgba(20,35,74,.25),rgba(20,35,74,.25)),url('blue-leopard.jpg') center/900px auto repeat fixed}
+body.home-body[data-wall="glitter"]{background:url('icy-glitter.jpg') center/600px auto repeat fixed}
 body.home-body[data-wall="plaid"]{background:var(--tartan);background-attachment:fixed}
 body.home-body[data-wall="snow"] .home-shell{box-shadow:0 0 0 5px #fff,0 0 0 9px #9cc5f3,0 0 34px rgba(255,255,255,.9)}

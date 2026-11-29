@@ -7,7 +7,7 @@ let stream = null, pics = [], frame = localStorage.getItem('tscStrip') || 'leopa
 
 /* images used by some strips */
 const IMG = {};
-[['leopard', 'assets/images/blue-leopard-sparkle.jpg'], ['glitter', 'assets/images/pink-glitter.jpg']].forEach(([k, src]) => {
+[['leopard', 'blue-leopard-sparkle.jpg'], ['glitter', 'pink-glitter.jpg']].forEach(([k, src]) => {
   const im = new Image(); im.onload = () => { IMG[k] = im; drawThumbs(); render() }; im.src = src;
 });
 

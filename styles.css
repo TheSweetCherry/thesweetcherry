@@ -30,7 +30,7 @@ button{cursor:pointer}
   padding:8px 10px;color:#fff;font-weight:900;letter-spacing:.3px;
   background:
     linear-gradient(rgba(20,35,74,.15),rgba(20,35,74,.15)),
-    url('assets/images/blue-leopard-sparkle.jpg') center/300px auto;
+    url('blue-leopard-sparkle.jpg') center/300px auto;
   border-bottom:3px solid var(--wine);
   text-shadow:1px 1px var(--wine),0 0 6px rgba(255,255,255,.4);
 }
@@ -72,7 +72,7 @@ button{cursor:pointer}
 html.use-cursor,html.use-cursor *{cursor:none!important}
 .custom-cursor{
   position:fixed;pointer-events:none;z-index:99999;width:38px;height:38px;
-  background:url('assets/images/cursor.png') center/contain no-repeat;
+  background:url('cursor.png') center/contain no-repeat;
   transform:translate(-4px,-3px);filter:hue-rotate(-12deg) saturate(1.2);
 }
 .spark{
@@ -102,7 +102,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 .home-body{
   background:
    linear-gradient(rgba(20,35,74,.25),rgba(20,35,74,.25)),
-   url('assets/images/blue-leopard.jpg') center/900px auto repeat fixed;
+   url('blue-leopard.jpg') center/900px auto repeat fixed;
 }
 .home-shell{
   width:min(1280px,97vw);margin:22px auto 50px;
@@ -112,7 +112,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 }
 .home-header{
   padding:26px 30px 20px;text-align:center;position:relative;overflow:hidden;
-  background:url('assets/images/blue-leopard-sparkle.jpg') center/520px auto repeat;
+  background:url('blue-leopard-sparkle.jpg') center/520px auto repeat;
   border-bottom:4px solid var(--wine);
 }
 .home-header h1{font-size:clamp(38px,10vw,108px);margin:0;line-height:.95}
@@ -194,7 +194,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 
 .wish-box{padding-bottom:12px;text-align:center}
 .polaroid{width:150px;margin:12px auto 8px;background:#fff;padding:8px 8px 4px;transform:rotate(-3deg);box-shadow:3px 4px 0 rgba(20,35,74,.25)}
-.pol-pic{height:100px;display:grid;place-items:center;font-size:26px;letter-spacing:4px;background:url('assets/images/blue-leopard.jpg') center/300px auto}
+.pol-pic{height:100px;display:grid;place-items:center;font-size:26px;letter-spacing:4px;background:url('blue-leopard.jpg') center/300px auto}
 .pol-pic{text-shadow:0 0 6px #fff}
 .pol-cap{font-family:Georgia,serif;font-style:italic;color:var(--cherry);font-size:13px;padding-top:4px}
 .wishes{list-style:none;padding:0 12px;margin:6px 0;text-align:left;font-size:12px}
@@ -212,7 +212,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 .blog-body{
   background:
     linear-gradient(rgba(20,35,74,.18),rgba(20,35,74,.18)),
-    url('assets/images/blue-leopard.jpg') center/900px auto repeat fixed;
+    url('blue-leopard.jpg') center/900px auto repeat fixed;
 }
 .blog-wrap{width:min(1100px,95vw);margin:30px auto 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 .blog-hero{text-align:center;margin:26px 0 0}
@@ -264,7 +264,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 .photo-body{
   background:
     linear-gradient(rgba(20,35,74,.12),rgba(20,35,74,.12)),
-    url('assets/images/blue-leopard.jpg') center/900px auto repeat fixed;
+    url('blue-leopard.jpg') center/900px auto repeat fixed;
 }
 .photo-wrap{width:min(1180px,95vw);margin:28px auto 70px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
 .laptop-stage{position:relative;width:min(790px,100%);margin:0 auto}
@@ -285,7 +285,7 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 .output-canvas{display:block;width:100%;height:auto;border:3px solid var(--wine);background:#fff;margin-top:10px}
 
 /* ---------------- QUIZ ---------------- */
-.quiz-body{background:linear-gradient(rgba(20,35,74,.35),rgba(20,35,74,.35)),url('assets/images/blue-leopard.jpg') center/900px auto repeat fixed}
+.quiz-body{background:linear-gradient(rgba(20,35,74,.35),rgba(20,35,74,.35)),url('blue-leopard.jpg') center/900px auto repeat fixed}
 .quiz-wrap{width:min(760px,93vw);margin:42px auto 80px;background:rgba(214,227,246,.96);border:5px solid var(--wine);box-shadow:0 0 0 7px #fff,0 0 25px var(--ice);padding:24px}
 .quiz-card{background:var(--cream);border:4px dashed var(--rose);padding:28px;text-align:center}
 .quiz-card h1{font-size:50px;margin:5px}
