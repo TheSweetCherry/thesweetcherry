@@ -3,7 +3,7 @@
 <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 <header class="blog-hero">
   <h1 class="y2k-title">my blog.txt</h1>
-  <p>thoughts, outfits &amp; random stuff ♡ written by the sweet cherry 🍒</p>
+  <p id="blogSub">thoughts, outfits &amp; random stuff ♡ written by the sweet cherry 🍒</p>
 </header>
 <div class="blog-wrap">
   <aside class="window snowcap">
@@ -25,7 +25,8 @@
     </section>
   </main>
 </div>
-<script src="common.js"></script><script src="blog.js"></script><script src="cherrydb.js"></script><script>
+<script src="common.js"></script><script src="blog.js"></script><script src="cherrydb.js"></script><script src="sitesettings.js"></script><script>
+SiteSettings.load().then(c=>{blogSub.textContent=c.blogSubtitle});
 let posts=[];
 const B=CherryBlog;
 function show(id){

@@ -2,9 +2,9 @@
 <body class="home-body">
 <div class="home-shell">
   <header class="home-header">
-    <div class="edition">❄ fall / winter '06 edition ❄</div>
+    <div class="edition" id="editionTxt">❄ fall / winter '06 edition ❄</div>
     <h1 class="y2k-title">TheSweetCherry</h1>
-    <p>welcome to my cozy little corner of the internet ♡ grab a hot cocoa</p>
+    <p id="taglineTxt">welcome to my cozy little corner of the internet ♡ grab a hot cocoa</p>
   </header>
   <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 
@@ -17,7 +17,7 @@
       <a class="dicon" href="photobooth.html"><span class="ico">📸</span><b>photobooth.exe</b></a>
       <a class="dicon" href="quiz.html"><span class="ico">💌</span><b>quiz.exe</b></a>
       <a class="dicon" href="blog.html"><span class="ico">📝</span><b>myblog.txt</b></a>
-      <a class="dicon" href="https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB" target="_blank" rel="noopener"><span class="ico">💿</span><b>playlist.mp3</b></a>
+      <a class="dicon spotify-out" href="https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB" target="_blank" rel="noopener"><span class="ico">💿</span><b>playlist.mp3</b></a>
       <button class="dicon" id="trash"><span class="ico">🗑</span><b>Recycle Bin</b></button>
     </div>
 
@@ -45,7 +45,7 @@
         </section>
 
         <section class="window xp wish-box">
-          <div class="window-title"><span>♡ my winter wishlist</span><i class="ctrls"><u>×</u></i></div>
+          <div class="window-title"><span>♡ <span id="wishTitle">my winter wishlist</span></span><i class="ctrls"><u>×</u></i></div>
           <ul class="wishes" id="wishes">
             <li>fluffy white earmuffs</li>
             <li>a pink flip phone charm</li>
@@ -53,7 +53,7 @@
             <li>fuzzy boots (in every color)</li>
             <li>a snow day with my besties</li>
           </ul>
-          <div class="wish-hint">click a wish to make it come true ✦</div>
+          <div class="wish-hint" id="wishHint">click a wish to make it come true ✦</div>
         </section>
       </aside>
 
@@ -70,10 +70,10 @@
               <div class="contact"><span class="online"></span><a href="blog.html">myblog.txt</a></div>
             </aside>
             <div class="chat-right">
-              <div class="messages" id="messages">
+              <div class="messages" id="messages"><div id="welcomeMsgs">
                 <div class="msg"><div class="msg-who">thesweetcherry 🍒</div>hiiii ♡ it's officially sweater weather!! welcome back ❄</div>
                 <div class="msg"><div class="msg-who">thesweetcherry 🍒</div>leave me a tiny note if you want ♡</div>
-              </div>
+              </div></div>
               <div class="chat-entry"><div class="chat-entry-grid">
                 <input id="nick" placeholder="nickname"><input id="comment" maxlength="180" placeholder="write something sweet..."><button class="send" id="send">SEND</button>
               </div></div>
@@ -113,7 +113,7 @@
             <div class="ipod-love">&lt;3</div>
             <div class="notes-fx" id="notesFx" aria-hidden="true"></div>
           </div>
-          <a class="spotify-link" href="https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB" target="_blank" rel="noopener">open in Spotify ↗</a>
+          <a class="spotify-link spotify-out" href="https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB" target="_blank" rel="noopener">open in Spotify ↗</a>
         </section>
 
         <!-- myscene-style phone -->
@@ -161,17 +161,9 @@
   <div class="alert-btns"><button class="xpbtn" id="alertOk">OK</button></div>
 </div>
 
-<script src="common.js"></script><script src="blog.js"></script><script>
+<script src="common.js"></script><script src="blog.js"></script><script src="sitesettings.js"></script><script>
 /* daily cherry */
-const fortunes=[
-"a cozy surprise is on its way to you ❄","your next favorite memory hasn't happened yet ♡","today is a hot-cocoa-and-a-little-treat day ☕","wear the fluffy boots. trust me ✦","someone is thinking about you right now ♡",
-"you deserve a blanket, a movie and zero plans 🎬","the snow is falling just for you today ❄","your glow-up era starts this winter ✨","say yes to the holiday party 🎄","a sweet message is coming your way 💌",
-"you are somebody's favorite person ♡","make a wish on the first snowflake you see ❄","this is your sign to wear the sparkly top ✦","drink some water, then a peppermint latte ☕","good things are wrapped up and waiting for you 🎁",
-"let it snow, let it glow ✨","your laugh is someone's favorite sound ♡","bake the cookies. eat the cookies. 🍪","new year, same iconic you 🥂","the universe says: take the nap 😴",
-"a little kindness will come back to you twice ♡","you're the main character of this winter ❄","text the friend you've been missing 📱","you're doing better than you think ✦","cozy socks = instant happiness 🧦",
-"twinkle lights make everything better 🎄","your hard work is about to pay off 💖","someone will compliment your outfit today 💅","snow day energy: slow down + enjoy ❄","you are allowed to rest ♡",
-"save the last candy cane for yourself 🍬","an unexpected plan will turn into the best night ✨","be your own warm fuzzy feeling ♡","the cutest chapter is just starting 📖","hot cocoa fixes most things ☕",
-"you sparkle brighter than the tree 🎄","something you lost will turn up soon 🔍","dance around your room to your favorite song 🎶","this winter you choose YOU ♡","a snowflake is one-of-a-kind — just like you ❄"];
+let fortunes=SiteSettings.DEFAULT.fortunes;
 let lastFortune=-1;
 pickCherry.onclick=()=>{let n;do{n=Math.floor(Math.random()*fortunes.length)}while(n===lastFortune&&fortunes.length>1);lastFortune=n;fortune.textContent=fortunes[n];fortune.classList.remove('pop');void fortune.offsetWidth;fortune.classList.add('pop');pickCherry.textContent='pick another ✦';tone(1080+Math.random()*200,.1)};
 
@@ -226,14 +218,26 @@ send.onclick=async()=>{
 };
 comment.addEventListener('keydown',e=>{if(e.key==='Enter')send.click()});
 
-/* wishlist */
-(()=>{let got={};try{got=JSON.parse(localStorage.getItem('tscWishes')||'{}')}catch(_){}
- [...wishes.children].forEach((li,i)=>{li.classList.toggle('got',!!got[i]);li.onclick=()=>{got[i]=!got[i];li.classList.toggle('got',got[i]);tone(got[i]?1300:700,.09);try{localStorage.setItem('tscWishes',JSON.stringify(got))}catch(_){}}})})();
+/* wishlist (ticks remembered by wish text) */
+function drawWishes(list){let got={};try{got=JSON.parse(localStorage.getItem('tscWishes2')||'{}')}catch(_){}
+ wishes.innerHTML='';list.forEach(t=>{const li=document.createElement('li');li.textContent=t;li.classList.toggle('got',!!got[t]);li.onclick=()=>{got[t]=!got[t];li.classList.toggle('got',got[t]);tone(got[t]?1300:700,.09);try{localStorage.setItem('tscWishes2',JSON.stringify(got))}catch(_){}};wishes.appendChild(li)})}
+drawWishes(SiteSettings.DEFAULT.wishlist);
+
+/* apply the owner's saved text */
+SiteSettings.load().then(cfg=>{
+  editionTxt.textContent=cfg.edition;taglineTxt.textContent=cfg.tagline;
+  wishTitle.textContent=cfg.wishTitle;wishHint.textContent=cfg.wishHint;drawWishes(cfg.wishlist);
+  fortunes=cfg.fortunes;sweet=cfg.popup;
+  welcomeMsgs.innerHTML='';cfg.chatWelcome.forEach(t=>{const d=document.createElement('div');d.className='msg';const w=document.createElement('div');w.className='msg-who';w.textContent='thesweetcherry 🍒';d.append(w,document.createTextNode(t));welcomeMsgs.appendChild(d)});
+});
 
 /* iPod: wheel controls Spotify (when allowed) + flying music notes */
-(()=>{let ctl=null,pos=0;
+(async()=>{let ctl=null,pos=0;
+ const cfg=await SiteSettings.load();const sp=SiteSettings.parseSpotify(cfg.spotify)||SiteSettings.parseSpotify('https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB');
+ document.querySelectorAll('.spotify-out').forEach(a=>a.href=sp.url);
+ const fr=document.querySelector('#spotifyEmbed iframe');if(fr&&fr.src!==sp.embed)fr.src=sp.embed;
  window.onSpotifyIframeApiReady=api=>{const holder=document.getElementById('spotifyEmbed');const div=document.createElement('div');holder.innerHTML='';holder.appendChild(div);
-   api.createController(div,{uri:'spotify:playlist:78RdmtqMBcRpXrgFUUf9IB',width:'100%',height:152},c=>{ctl=c;c.addListener('playback_update',e=>{pos=(e.data.position||0)/1000;ipod.classList.toggle('playing',!e.data.isPaused)})})};
+   api.createController(div,{uri:sp.uri,width:'100%',height:152},c=>{ctl=c;c.addListener('playback_update',e=>{pos=(e.data.position||0)/1000;ipod.classList.toggle('playing',!e.data.isPaused)})})};
  const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.appendChild(s);
  const spin=()=>{ipod.classList.remove('click');void ipod.offsetWidth;ipod.classList.add('click')};
  const notes=(n=14)=>{const sym=['♪','♫','♬','♩','♪','❄','♡'];for(let i=0;i<n;i++){const e=document.createElement('span');e.textContent=sym[Math.floor(Math.random()*sym.length)];const ang=(-160+Math.random()*140)*Math.PI/180,d=120+Math.random()*120;e.style.cssText=`--dx:${Math.cos(ang)*d}px;--dy:${Math.sin(ang)*d}px;--rot:${-40+Math.random()*80}deg;animation-delay:${i*60}ms;font-size:${16+Math.random()*16}px;color:${['#2b56a6','#5d93e6','#f07aa8','#ffffff','#a77cf0'][i%5]}`;notesFx.appendChild(e);setTimeout(()=>e.remove(),2200+i*60)}};
@@ -256,7 +260,7 @@ startBtn.onclick=e=>{e.stopPropagation();startMenu.classList.toggle('hidden');to
 document.addEventListener('click',e=>{if(!e.target.closest('#startMenu'))startMenu.classList.add('hidden')});
 
 /* "message from webpage" */
-const sweet=["Remember, you are beautiful.","You deserve a hot cocoa today ♡","Your outfit today? iconic.","Drink some water, cutie ❄","Someone out there thinks you're the best."];
+let sweet=SiteSettings.DEFAULT.popup;
 function showAlert(msg){alertMsg.textContent=msg;alertBox.classList.remove('hidden');tone(660,.12)}
 alertOk.onclick=alertX.onclick=()=>{alertBox.classList.add('hidden');tone(1000,.05)};
 smBeautiful.onclick=()=>{startMenu.classList.add('hidden');showAlert(sweet[Math.floor(Math.random()*sweet.length)])};
