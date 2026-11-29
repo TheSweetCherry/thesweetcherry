@@ -49,7 +49,7 @@ window.CherryBlog = (() => {
     return root.innerHTML;
   }
 
-  function text(html) { const d = document.createElement('div'); d.innerHTML = clean(html); return d.textContent.replace(/\s+/g, ' ').trim() }
+  function text(html) { const d = document.createElement('div'); d.innerHTML = clean(html).replace(/<\/(p|li|h3|h4|div|blockquote)>|<br\s*\/?>/gi, ' $&'); return d.textContent.replace(/\s+/g, ' ').trim() }
 
   function label(p) {
     if (p.dateLabel) return p.dateLabel;

@@ -36,7 +36,7 @@
   const KEY = 'tscSnow';
   let on = localStorage.getItem(KEY) !== 'off';
   const toggle = document.createElement('button'); toggle.className = 'season-toggle';
-  const label = () => toggle.textContent = on ? '❄ snow: on' : '❄ snow: off';
+  const label = () => { toggle.textContent = on ? '❄ snow: on' : '❄ snow: off'; toggle.classList.toggle('off', !on); toggle.title = toggle.textContent };
   label(); document.body.appendChild(toggle);
   toggle.onclick = () => { on = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off') } catch (_) {} label(); if (!on) layer.innerHTML = '' };
   const snow = ['❄', '❅', '✻', '•', '•', '·'], leaves = ['🍂', '🍁', '🍂'];

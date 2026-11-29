@@ -342,3 +342,19 @@ html.use-cursor,html.use-cursor *{cursor:none!important}
 .post-view.is-sb{padding:14px;background:#eef4fd}
 .post-link.has-thumb{display:flex;gap:10px;align-items:center}
 .pthumb{width:54px;height:54px;flex:none;object-fit:cover;border:3px solid #fff;box-shadow:2px 2px 0 rgba(20,35,74,.2);transform:rotate(-3deg)}
+
+/* ---------- phones ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:700px){
+  /* menu: one compact row that scrolls sideways if needed, and doesn't follow you down */
+  .site-nav{position:relative;flex-wrap:wrap;justify-content:center;gap:4px;padding:7px 4px}
+  .site-nav a{flex:none;padding:6px 7px;font-size:12px;border-width:2px;letter-spacing:-.2px}
+  /* small round floating buttons */
+  .season-toggle{right:8px;bottom:8px;width:38px;height:38px;padding:0;font-size:0;border-radius:50%;opacity:.85}
+  .season-toggle:before{content:"❄";font-size:17px}
+  .season-toggle.off:before{content:"❄";opacity:.35}
+}
+/* phones/tablets: fixed backgrounds look jumpy on iPhone, so let them scroll */
+@media (max-width:900px), (hover:none){
+  body{background-attachment:scroll!important}
+}

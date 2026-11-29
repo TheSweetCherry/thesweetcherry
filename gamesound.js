@@ -118,9 +118,12 @@ window.GameSound = (() => {
     if (document.getElementById('gsBar')) return;
     const bar = document.createElement('div'); bar.id = 'gsBar';
     bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:300;display:flex;gap:6px';
+    const st = document.createElement('style');
+    st.textContent = '@media(max-width:700px){#gsBar{left:8px!important;bottom:8px!important}#gsBar button{width:38px;height:38px;padding:0!important;border-radius:50%;font-size:0!important;opacity:.85}#gsMusic:before{content:"\\266B";font-size:17px}#gsSfx:before{content:"\\1F50A";font-size:15px}#gsBar button.off:before{opacity:.35}}';
+    document.head.appendChild(st);
     const mk = (id) => { const b = document.createElement('button'); b.id = id; b.style.cssText = 'padding:7px 10px;font-size:12px;font-weight:900;border:3px outset #fff;background:#f7faff;color:#2b56a6;box-shadow:2px 2px 0 #14234a;cursor:pointer'; bar.appendChild(b); return b };
     const m = mk('gsMusic'), s = mk('gsSfx');
-    const lab = () => { m.textContent = musicOn ? '♫ music: on' : '♫ music: off'; s.textContent = sfxOn ? '🔊 sounds' : '🔇 sounds' };
+    const lab = () => { m.textContent = musicOn ? '♫ music: on' : '♫ music: off'; s.textContent = sfxOn ? '🔊 sounds' : '🔇 sounds'; m.classList.toggle('off', !musicOn); s.classList.toggle('off', !sfxOn); m.title = m.textContent; s.title = s.textContent };
     m.onclick = e => { e.stopPropagation(); musicOn = !musicOn; LS.set('tscMusic', musicOn ? 'on' : 'off'); if (ac) musicBus.gain.value = musicOn ? .16 : 0; if (musicOn) startMusic(); lab() };
     s.onclick = e => { e.stopPropagation(); sfxOn = !sfxOn; LS.set('tscSfx', sfxOn ? 'on' : 'off'); if (ac) sfxBus.gain.value = sfxOn ? .5 : 0; lab() };
     lab(); document.body.appendChild(bar);
