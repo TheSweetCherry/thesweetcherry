@@ -2,9 +2,9 @@
 <body class="home-body">
 <div class="home-shell">
   <header class="home-header">
-    <div class="edition" id="editionTxt">❄ fall / winter '06 edition ❄</div>
+    <div class="edition">❄ fall / winter '06 edition ❄</div>
     <h1 class="y2k-title">TheSweetCherry</h1>
-    <p id="taglineTxt">welcome to my cozy little corner of the internet ♡ grab a hot cocoa</p>
+    <p>welcome to my cozy little corner of the internet ♡ grab a hot cocoa</p>
   </header>
   <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 
@@ -45,7 +45,7 @@
         </section>
 
         <section class="window xp wish-box">
-          <div class="window-title"><span>♡ <span id="wishTitle">my winter wishlist</span></span><i class="ctrls"><u>×</u></i></div>
+          <div class="window-title"><span>♡ my winter wishlist</span><i class="ctrls"><u>×</u></i></div>
           <ul class="wishes" id="wishes">
             <li>fluffy white earmuffs</li>
             <li>a pink flip phone charm</li>
@@ -53,7 +53,7 @@
             <li>fuzzy boots (in every color)</li>
             <li>a snow day with my besties</li>
           </ul>
-          <div class="wish-hint" id="wishHint">click a wish to make it come true ✦</div>
+          <div class="wish-hint">click a wish to make it come true ✦</div>
         </section>
       </aside>
 
@@ -70,10 +70,10 @@
               <div class="contact"><span class="online"></span><a href="blog.html">myblog.txt</a></div>
             </aside>
             <div class="chat-right">
-              <div class="messages" id="messages"><div id="welcomeMsgs">
+              <div class="messages" id="messages">
                 <div class="msg"><div class="msg-who">thesweetcherry 🍒</div>hiiii ♡ it's officially sweater weather!! welcome back ❄</div>
                 <div class="msg"><div class="msg-who">thesweetcherry 🍒</div>leave me a tiny note if you want ♡</div>
-              </div></div>
+              </div>
               <div class="chat-entry"><div class="chat-entry-grid">
                 <input id="nick" placeholder="nickname"><input id="comment" maxlength="180" placeholder="write something sweet..."><button class="send" id="send">SEND</button>
               </div></div>
@@ -163,7 +163,15 @@
 
 <script src="common.js"></script><script src="blog.js"></script><script src="sitesettings.js"></script><script>
 /* daily cherry */
-let fortunes=SiteSettings.DEFAULT.fortunes;
+const fortunes=[
+"a cozy surprise is on its way to you ❄","your next favorite memory hasn't happened yet ♡","today is a hot-cocoa-and-a-little-treat day ☕","wear the fluffy boots. trust me ✦","someone is thinking about you right now ♡",
+"you deserve a blanket, a movie and zero plans 🎬","the snow is falling just for you today ❄","your glow-up era starts this winter ✨","say yes to the holiday party 🎄","a sweet message is coming your way 💌",
+"you are somebody's favorite person ♡","make a wish on the first snowflake you see ❄","this is your sign to wear the sparkly top ✦","drink some water, then a peppermint latte ☕","good things are wrapped up and waiting for you 🎁",
+"let it snow, let it glow ✨","your laugh is someone's favorite sound ♡","bake the cookies. eat the cookies. 🍪","new year, same iconic you 🥂","the universe says: take the nap 😴",
+"a little kindness will come back to you twice ♡","you're the main character of this winter ❄","text the friend you've been missing 📱","you're doing better than you think ✦","cozy socks = instant happiness 🧦",
+"twinkle lights make everything better 🎄","your hard work is about to pay off 💖","someone will compliment your outfit today 💅","snow day energy: slow down + enjoy ❄","you are allowed to rest ♡",
+"save the last candy cane for yourself 🍬","an unexpected plan will turn into the best night ✨","be your own warm fuzzy feeling ♡","the cutest chapter is just starting 📖","hot cocoa fixes most things ☕",
+"you sparkle brighter than the tree 🎄","something you lost will turn up soon 🔍","dance around your room to your favorite song 🎶","this winter you choose YOU ♡","a snowflake is one-of-a-kind — just like you ❄"];
 let lastFortune=-1;
 pickCherry.onclick=()=>{let n;do{n=Math.floor(Math.random()*fortunes.length)}while(n===lastFortune&&fortunes.length>1);lastFortune=n;fortune.textContent=fortunes[n];fortune.classList.remove('pop');void fortune.offsetWidth;fortune.classList.add('pop');pickCherry.textContent='pick another ✦';tone(1080+Math.random()*200,.1)};
 
@@ -218,18 +226,9 @@ send.onclick=async()=>{
 };
 comment.addEventListener('keydown',e=>{if(e.key==='Enter')send.click()});
 
-/* wishlist (ticks remembered by wish text) */
-function drawWishes(list){let got={};try{got=JSON.parse(localStorage.getItem('tscWishes2')||'{}')}catch(_){}
- wishes.innerHTML='';list.forEach(t=>{const li=document.createElement('li');li.textContent=t;li.classList.toggle('got',!!got[t]);li.onclick=()=>{got[t]=!got[t];li.classList.toggle('got',got[t]);tone(got[t]?1300:700,.09);try{localStorage.setItem('tscWishes2',JSON.stringify(got))}catch(_){}};wishes.appendChild(li)})}
-drawWishes(SiteSettings.DEFAULT.wishlist);
-
-/* apply the owner's saved text */
-SiteSettings.load().then(cfg=>{
-  editionTxt.textContent=cfg.edition;taglineTxt.textContent=cfg.tagline;
-  wishTitle.textContent=cfg.wishTitle;wishHint.textContent=cfg.wishHint;drawWishes(cfg.wishlist);
-  fortunes=cfg.fortunes;sweet=cfg.popup;
-  welcomeMsgs.innerHTML='';cfg.chatWelcome.forEach(t=>{const d=document.createElement('div');d.className='msg';const w=document.createElement('div');w.className='msg-who';w.textContent='thesweetcherry 🍒';d.append(w,document.createTextNode(t));welcomeMsgs.appendChild(d)});
-});
+/* wishlist */
+(()=>{let got={};try{got=JSON.parse(localStorage.getItem('tscWishes')||'{}')}catch(_){}
+ [...wishes.children].forEach((li,i)=>{li.classList.toggle('got',!!got[i]);li.onclick=()=>{got[i]=!got[i];li.classList.toggle('got',got[i]);tone(got[i]?1300:700,.09);try{localStorage.setItem('tscWishes',JSON.stringify(got))}catch(_){}}})})();
 
 /* iPod: wheel controls Spotify (when allowed) + flying music notes */
 (async()=>{let ctl=null,pos=0;
@@ -260,7 +259,7 @@ startBtn.onclick=e=>{e.stopPropagation();startMenu.classList.toggle('hidden');to
 document.addEventListener('click',e=>{if(!e.target.closest('#startMenu'))startMenu.classList.add('hidden')});
 
 /* "message from webpage" */
-let sweet=SiteSettings.DEFAULT.popup;
+const sweet=["Remember, you are beautiful.","You deserve a hot cocoa today ♡","Your outfit today? iconic.","Drink some water, cutie ❄","Someone out there thinks you're the best."];
 function showAlert(msg){alertMsg.textContent=msg;alertBox.classList.remove('hidden');tone(660,.12)}
 alertOk.onclick=alertX.onclick=()=>{alertBox.classList.add('hidden');tone(1000,.05)};
 smBeautiful.onclick=()=>{startMenu.classList.add('hidden');showAlert(sweet[Math.floor(Math.random()*sweet.length)])};

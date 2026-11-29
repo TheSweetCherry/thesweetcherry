@@ -1,5 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>write ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"><style>body.locked .owner-only{display:none!important}body:not(.locked) .locked-note{display:none}
-.site-form fieldset{border:2px dashed #b9cbe8;border-radius:10px;padding:10px 12px;margin:0 0 12px}.site-form legend{font-weight:900;color:var(--cherry);padding:0 6px}.site-form textarea{font-family:inherit;line-height:1.5}.hint-top{margin:0 0 12px;font-size:13px}</style></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>write ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"><style>body.locked .owner-only{display:none!important}body:not(.locked) .locked-note{display:none}</style></head>
 <body class="blog-body">
 <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 <header class="blog-hero"><h1 class="y2k-title" style="font-size:clamp(44px,7vw,76px)">write a post</h1><p>only the sweet cherry can write + publish here ♡</p></header>
@@ -32,8 +31,14 @@
     </section>
 
     <section class="window snowcap owner-only">
-      <div class="window-title">🏠 my home page</div>
-      <div class="ed-pad"><button class="btn hot" id="openSite" style="width:100%">✏️ edit home page text + music</button></div>
+      <div class="window-title">🎵 music on my home page</div>
+      <div class="ed-pad setup">
+        <p>Paste a Spotify link (playlist, album or song). In Spotify: <b>⋯ → Share → Copy link</b>.</p>
+        <label class="ed-field">Spotify link<input id="spLink" placeholder="https://open.spotify.com/playlist/..."></label>
+        <div id="spPreview" style="line-height:0"></div>
+        <button class="btn hot" id="spSave" style="width:100%;margin-top:8px">save music ♡</button>
+        <div class="status" id="spStatus" style="margin-top:8px">this is what plays in the iPod on your home page</div>
+      </div>
     </section>
 
     <section class="window snowcap owner-only">
@@ -87,39 +92,6 @@
       </div>
       <div class="status" id="statusBox">drafts save automatically on this device ♡</div>
       <p style="font-size:11px;color:#5a6f92;margin:10px 0 0">no key? <a href="#" id="download" style="color:var(--cherry);font-weight:900;text-decoration:underline">download posts.json</a> and upload it to your GitHub repo by hand.</p>
-    </div>
-  </main>
-  <main class="window snowcap owner-only hidden" id="siteMain">
-    <div class="window-title">🏠 edit my home page <button class="btn modal-close" id="closeSite" style="float:right;padding:2px 8px">back to posts</button></div>
-    <div class="ed-pad site-form" style="padding:16px">
-      <p class="hint-top">Change anything below, then press <b>save all ♡</b> at the bottom. For lists, put <b>one item per line</b>.</p>
-      <fieldset><legend>🎵 music (iPod)</legend>
-        <label class="ed-field">Spotify link: playlist, album or song (Spotify → ⋯ → Share → Copy link)<input id="setSpotify" placeholder="https://open.spotify.com/playlist/..."></label>
-        <div id="spPreview" style="line-height:0"></div>
-      </fieldset>
-      <fieldset><legend>✨ header</legend>
-        <label class="ed-field">welcome line under the title<input id="setTagline" maxlength="140"></label>
-        <label class="ed-field">little sticker in the corner<input id="setEdition" maxlength="50"></label>
-      </fieldset>
-      <fieldset><legend>💬 CherryChat welcome messages</legend>
-        <label class="ed-field">your messages at the top of the chat (one per line)<textarea id="setChat" rows="3"></textarea></label>
-      </fieldset>
-      <fieldset><legend>💌 pop-up messages</legend>
-        <label class="ed-field">the first one pops up when someone visits; the rest appear from start → “remind me something” (one per line)<textarea id="setPopup" rows="5"></textarea></label>
-      </fieldset>
-      <fieldset><legend>♡ wishlist</legend>
-        <label class="ed-field">title<input id="setWishTitle" maxlength="40"></label>
-        <label class="ed-field">wishes (one per line)<textarea id="setWishes" rows="6"></textarea></label>
-        <label class="ed-field">small line under the wishes<input id="setWishHint" maxlength="80"></label>
-      </fieldset>
-      <fieldset><legend>🍒 daily cherry messages</legend>
-        <label class="ed-field">one message per line: each click shows a random one<textarea id="setFortunes" rows="10"></textarea></label>
-      </fieldset>
-      <fieldset><legend>✎ blog page</legend>
-        <label class="ed-field">line under “my blog.txt”<input id="setBlogSub" maxlength="140"></label>
-      </fieldset>
-      <div class="ed-actions"><button class="btn hot" id="saveSite">✦ SAVE ALL ♡</button><button class="btn" id="resetSite">undo changes</button></div>
-      <div class="status" id="siteStatus">changes show on your site after you save</div>
     </div>
   </main>
 </div>
@@ -197,7 +169,6 @@ function renderList(){
   list.innerHTML=rows.length?rows.map(({p,tag})=>`<button class="post-link${p.id===current?' on':''}" data-id="${B.esc(p.id)}"><b>${B.esc(p.cover||'♡')} ${B.esc(p.title||'(untitled)')}${tag}</b><small>${B.esc(B.label(p))}</small></button>`).join(''):'<div class="empty-note">no posts yet ♡</div>';
 }
 function fill(p){
-  if(window.siteMain&&!siteMain.classList.contains('hidden'))closeSite.onclick();
   current=p.id;isPublished=published.some(x=>x.id===p.id);
   title.value=p.title||'';date.value=p.date||today();mood.value=p.mood||'';cover.value=p.cover||'🍒';
   body.innerHTML=B.clean(p.html||'');
@@ -304,34 +275,26 @@ connectBtn.onclick=connect;
 forget.onclick=()=>{cfg={token:'',owner:cfg.owner,repo:cfg.repo,branch:''};LS.set('tscGitCfg',cfg);showConnected();say('key removed from this device')};
 howTo.onclick=e=>{e.preventDefault();howText.classList.toggle('hidden')};
 owner.value=cfg.owner;repo.value=cfg.repo;
-/* ---------- home page text + music (settings.json) ---------- */
+/* ---------- site settings: Spotify ---------- */
 let settings=null;
-const F={spotify:'setSpotify',tagline:'setTagline',edition:'setEdition',chatWelcome:'setChat',popup:'setPopup',wishTitle:'setWishTitle',wishlist:'setWishes',wishHint:'setWishHint',fortunes:'setFortunes',blogSubtitle:'setBlogSub'};
-function siteSay(m,err){siteStatus.textContent=m;siteStatus.classList.toggle('err',!!err)}
-function spShow(){const p=SiteSettings.parseSpotify(setSpotify.value);spPreview.innerHTML=p?`<iframe title="preview" src="${p.embed}" width="100%" height="152" frameborder="0" allow="encrypted-media" style="border-radius:10px;margin-top:6px"></iframe>`:'';return p}
-function fillSite(s){for(const k in F){const el=$(F[k]);el.value=Array.isArray(s[k])?s[k].join('\n'):(s[k]||'')}spShow()}
-function readSite(){const o={};for(const k in F){const v=$(F[k]).value;o[k]=Array.isArray(SiteSettings.DEFAULT[k])?v.split('\n').map(x=>x.trim()).filter(Boolean):v.trim()}return o}
-SiteSettings.load().then(s=>{settings=s;fillSite(s)});
-setSpotify.addEventListener('change',()=>{if(setSpotify.value.trim()&&!spShow())siteSay('that doesn’t look like a Spotify link — use Share → Copy link',true)});
-setSpotify.addEventListener('input',spShow);
-openSite.onclick=()=>{siteMain.classList.remove('hidden');document.querySelector('main.owner-only:not(#siteMain)').classList.add('hidden');scrollTo({top:0,behavior:'smooth'})};
-closeSite.onclick=()=>{siteMain.classList.add('hidden');document.querySelector('main.owner-only:not(#siteMain)').classList.remove('hidden')};
-resetSite.onclick=()=>{fillSite(settings||SiteSettings.DEFAULT);siteSay('changes undone')};
-saveSite.onclick=async()=>{
-  const o=readSite();
-  if(o.spotify&&!SiteSettings.parseSpotify(o.spotify))return siteSay('the Spotify link doesn’t look right — use Share → Copy link',true);
-  if(o.spotify)o.spotify=SiteSettings.parseSpotify(o.spotify).url;
-  for(const k of ['popup','fortunes','wishlist','chatWelcome'])if(!o[k].length)return siteSay(`add at least one line in ${k==='fortunes'?'daily cherry messages':k==='chatWelcome'?'chat welcome messages':k==='popup'?'pop-up messages':'wishlist'}`,true);
-  if(!(cfg.token&&cfg.branch))return siteSay('connect your GitHub key first (top left)',true);
-  saveSite.disabled=true;siteSay('saving...');
+function spSay(m,err){spStatus.textContent=m;spStatus.classList.toggle('err',!!err)}
+function spShow(){const p=SiteSettings.parseSpotify(spLink.value);spPreview.innerHTML=p?`<iframe title="preview" src="${p.embed}" width="100%" height="152" frameborder="0" allow="encrypted-media" style="border-radius:10px;margin-top:6px"></iframe>`:'';return p}
+SiteSettings.load().then(s=>{settings=s;spLink.value=s.spotify||'';spShow()});
+spLink.addEventListener('input',()=>{const p=spShow();spSay(spLink.value.trim()&&!p?'that doesn’t look like a Spotify link — use Share → Copy link':'looks good! press save ♡',spLink.value.trim()&&!p)});
+spSave.onclick=async()=>{
+  const p=SiteSettings.parseSpotify(spLink.value);
+  if(!p)return spSay('paste a Spotify playlist, album or song link first',true);
+  if(!(cfg.token&&cfg.branch))return spSay('connect your GitHub key first (top left)',true);
+  spSave.disabled=true;spSay('saving...');
   try{
     const f=await getFile('settings.json');
-    const data={...(f.text?JSON.parse(f.text):{}),...o,updated:Date.now()};
-    await putFile('settings.json',toB64(JSON.stringify(data,null,2)),f.sha,'update home page text');
-    SiteSettings.remember(data);settings={...SiteSettings.DEFAULT,...data};
-    siteSay('saved!! ♡ you’ll see it on your site now (others may need ~1 minute)');tone(1300,.12);
-  }catch(e){siteSay('couldn’t save: '+e.message,true)}
-  finally{saveSite.disabled=false}
+    const data=f.text?JSON.parse(f.text):{};
+    data.spotify=p.url;data.updated=Date.now();
+    await putFile('settings.json',toB64(JSON.stringify(data,null,2)),f.sha,'music: '+p.type+' '+p.id);
+    SiteSettings.remember(data);settings=data;
+    spSay('saved!! ♡ your home page iPod plays it now (others may need ~1 minute)');tone(1300,.12);
+  }catch(e){spSay('couldn’t save: '+e.message,true)}
+  finally{spSave.disabled=false}
 };
 showConnected();newPost();loadPublished();
 </script></body></html>
