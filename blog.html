@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>my blog ✎ TheSweetCherry</title><link rel="stylesheet" href="styles.css"></head>
+<body class="blog-body">
+<nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
+<header class="blog-hero">
+  <h1 class="y2k-title">my blog.txt</h1>
+  <p>thoughts, outfits &amp; random stuff ♡ written by the sweet cherry 🍒</p>
+</header>
+<div class="blog-wrap">
+  <aside class="window snowcap">
+    <div class="window-title">📂 all posts</div>
+    <div class="post-list" id="list"><div class="empty-note">loading...</div></div>
+    <div style="padding:8px 12px;font-size:11px;text-align:right"><a href="write.html" style="color:var(--cherry)">✎</a></div>
+  </aside>
+  <main class="window snowcap">
+    <div class="window-title" id="viewTitle">✎ reading</div>
+    <article class="post-view" id="view"><div class="empty-note">loading my posts... ♡</div></article>
+  </main>
+</div>
+<script src="common.js"></script><script src="blog.js"></script><script>
+let posts=[];
+const B=CherryBlog;
+function show(id){
+  const p=posts.find(x=>x.id===id)||posts[0];
+  if(!p){view.innerHTML='<div class="empty-note">no posts yet... check back soon ♡</div>';return}
+  view.innerHTML=`<div class="post-cover">${B.esc(p.cover||'')}</div>
+    <div class="blog-date">${B.esc(B.label(p))}${p.mood?`<span class="blog-mood">mood: ${B.esc(p.mood)}</span>`:''}</div>
+    <h2>${B.esc(p.title)}</h2>
+    <div class="post-body">${B.clean(p.html)}</div>`;
+  viewTitle.textContent='✎ '+p.title+'.txt';
+  document.title=p.title+' ✎ TheSweetCherry';
+  list.querySelectorAll('.post-link').forEach(b=>b.classList.toggle('on',b.dataset.id===p.id));
+}
+B.load().then(ps=>{
+  posts=ps;
+  list.innerHTML=posts.length?posts.map(p=>`<button class="post-link" data-id="${B.esc(p.id)}"><b>${B.esc(p.cover||'♡')} ${B.esc(p.title)}</b><small>${B.esc(B.label(p))}</small></button>`).join(''):'<div class="empty-note">nothing here yet</div>';
+  show(decodeURIComponent(location.hash.slice(1)));
+});
+list.onclick=e=>{const b=e.target.closest('.post-link');if(!b)return;location.hash=encodeURIComponent(b.dataset.id)};
+addEventListener('hashchange',()=>{show(decodeURIComponent(location.hash.slice(1)));scrollTo({top:0,behavior:'smooth'})});
+</script></body></html>

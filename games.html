@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games ✦ TheSweetCherry</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.games-body{background:linear-gradient(rgba(20,35,74,.25),rgba(20,35,74,.25)),url('assets/images/blue-leopard.jpg') center/900px auto repeat fixed}
+.arcade{width:min(1100px,95vw);margin:26px auto 70px;text-align:center}
+.arcade h1{font-size:clamp(52px,9vw,96px);margin:0}
+.arcade .sub{display:inline-block;background:var(--cream);border:3px solid var(--wine);padding:7px 14px;font-weight:900;color:var(--cherry);margin:10px 0 26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.game-card{display:flex;flex-direction:column;text-align:left;transition:transform .15s}
+.game-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.game-card .shot{aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--wine);background:#fbe3ef}
+.game-card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.game-card .info{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.game-card h2{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--cherry);font-size:26px}
+.game-card p{margin:0;font-size:13px;line-height:1.5;flex:1}
+.game-card .tags{font-size:11px;font-weight:900;color:#5a6f92}
+.game-card .btn{align-self:flex-start;margin-top:6px}
+.new{position:absolute;right:-8px;top:-12px;z-index:4;background:var(--rose);color:#fff;font-weight:900;font-size:12px;padding:6px 10px;transform:rotate(8deg);border:2px dashed #fff;outline:2px solid var(--rose)}
+@media(max-width:880px){.cards{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+</style>
+</head>
+<body class="games-body">
+<nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
+<main class="arcade">
+  <h1 class="y2k-title">games.exe</h1>
+  <div class="sub">pick a game ♡ all of them rate you at the end, no pressure hehe</div>
+  <div class="cards">
+    <a class="window snowcap game-card" href="dressup.html">
+      <div class="window-title">❄ game 1</div>
+      <div class="shot"><img src="assets/images/game-dressup.jpg" alt="winter dress up game preview"></div>
+      <div class="info">
+        <h2>Winter Dress Up</h2>
+        <p>Pick her hair, bangs and dye, then dress her for today’s theme, like a snow day, a ski trip or a holiday party, then rate the look. Good outfits make her jump for joy; bad ones make her cry under a rain cloud.</p>
+        <div class="tags">65 winter pieces · bangs + hair dye · 7 themes</div>
+        <span class="btn hot">PLAY ♥</span>
+      </div>
+    </a>
+    <a class="window snowcap game-card" href="makeover.html" style="position:relative">
+      <span class="new">NEW!</span>
+      <div class="window-title">✦ game 2</div>
+      <div class="shot"><img src="assets/images/game-makeover.jpg" alt="get ready with me makeover game preview"></div>
+      <div class="info">
+        <h2>Get Ready With Me</h2>
+        <p>Pick Coco, Mei, Yara or Nia. Her besties pick her up at 8. Do her hair and dye it, choose a makeup look or create your own, then style a Y2K outfit. You only have 5 minutes, ready or not! Will they love it or leave without her?</p>
+        <div class="tags">⏰ 5-minute timer · theme nights · 4 girls · 8 hairstyles · 6 makeup looks</div>
+        <span class="btn hot">PLAY ♥</span>
+      </div>
+    </a>
+    <a class="window snowcap game-card" href="nails.html" style="position:relative">
+      <span class="new">NEW!</span>
+      <div class="window-title">💅 game 3</div>
+      <div class="shot"><img src="assets/images/game-nails.jpg" alt="nail salon game preview"></div>
+      <div class="info">
+        <h2>Cherry Nail Salon</h2>
+        <p>Each client tells you what she wants. Pick the nail shape and length, then paint with 16 polishes and add french tips, stickers, gems and rings. Get it right and she’s obsessed; get it wrong and she wants a refund.</p>
+        <div class="tags">16 polishes · 5 shapes · 6 clients</div>
+        <span class="btn hot">PLAY ♥</span>
+      </div>
+    </a>
+  </div>
+</main>
+<script src="common.js"></script>
+</body>
+</html>

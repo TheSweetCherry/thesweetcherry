@@ -1,28 +1,36 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Let's Quiz - TheSweetCherry</title><link rel="stylesheet" href="styles.css"></head>
-<body class="quiz-body"><nav class="site-nav"><a href="index.html">home</a><a href="dressup.html">dress up</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a></nav>
+<body class="quiz-body"><nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 <div class="quiz-wrap"><div class="quiz-card">
-<div id="qStart"><div style="font-weight:900;color:#a51b71">PERSONALITY QUIZ</div><h1 class="y2k-title">Let's Quiz!</h1><h2>Which 2000s character are you?</h2><p>10 questions. Pick whatever feels the most like you.</p><button class="btn hot" onclick="begin()">START QUIZ »</button></div>
+<div id="qStart"><div style="font-weight:900;color:#2b56a6">PERSONALITY QUIZ</div><h1 class="y2k-title">Let's Quiz!</h1><h2>Which 2000s winter character are you? ❄</h2><p>10 cozy questions. Pick whatever feels the most like you.</p><button class="btn hot" onclick="begin()">START QUIZ »</button></div>
 <div id="qPlay" class="hidden"><div class="progress"><div id="bar"></div></div><div id="qCount" style="font-size:12px;font-weight:900"></div><div class="question" id="question"></div><div class="answers" id="answers"></div></div>
-<div id="qDone" class="hidden"><div style="font-weight:900;color:#a51b71">OMG YOU GOT...</div><div class="result-card"><h2 id="resultName"></h2><p id="resultText"></p><button class="btn" onclick="restart()">♡ RETAKE QUIZ ♡</button></div></div>
+<div id="qDone" class="hidden"><div style="font-weight:900;color:#2b56a6">OMG YOU GOT...</div><div class="result-card"><h2 id="resultName"></h2><p id="resultText"></p><button class="btn" onclick="restart()">♡ RETAKE QUIZ ♡</button></div></div>
 </div></div>
 <script src="common.js"></script><script>
 const Q=[
-["Your perfect Friday night?",["Going somewhere iconic","elle"],["Cozy night + favorite people","rory"],["Something chaotic that becomes a story","london"],["Snacks + spontaneous plan","lizzie"]],
-["Pick your biggest strength.",["I know what I want","elle"],["I notice everything","rory"],["I make anything entertaining","london"],["I figure it out as I go","lizzie"]],
-["Someone underestimates you.",["Prove them wrong with style","elle"],["Quietly become better than expected","rory"],["Laugh and still somehow win","london"],["Panic then solve it","lizzie"]],
-["Your room probably has...",["A very intentional aesthetic","elle"],["Books + little keepsakes","rory"],["Something fabulous and unnecessary","london"],["Photos + doodles + memories","lizzie"]],
-["Choose an accessory.",["Tiny bag","elle"],["Notebook","rory"],["Oversized sunglasses","london"],["Butterfly clips","lizzie"]],
-["Friends call you for...",["Confidence","elle"],["Advice","rory"],["Entertainment","london"],["Someone who gets it","lizzie"]],
-["Pick a vibe.",["Pink + polished","elle"],["Cozy + thoughtful","rory"],["Loud + glamorous","london"],["Colorful + relatable","lizzie"]],
-["Your main-character soundtrack?",["Confidence anthem","elle"],["Acoustic comfort song","rory"],["Something dramatic","london"],["Nostalgic pop","lizzie"]],
-["Pick a school/work mood.",["I came prepared and cute","elle"],["I have notes for my notes","rory"],["Can someone else do this?","london"],["I'll figure it out five minutes before","lizzie"]],
-["What do you want more of?",["Big goals","elle"],["Quiet little moments","rory"],["Fun and luxury","london"],["Good memories","lizzie"]]
+["It’s the first snow of the year. You...",["Run outside screaming “IT’S SNOWING!”","lorelai"],["Sing a holiday song really loud","jovie"],["Write a dramatic diary entry by the window","iris"],["Check if it ruins your plans for the party","regina"]],
+["Your dream winter break?",["A swap to a tiny snowy cottage","amanda"],["Christmas in a town that LOVES Christmas","cindy"],["Coffee + a cozy diner + good gossip","lorelai"],["The biggest party of the season (you’re hosting)","regina"]],
+["Pick a winter outfit.",["Santa-red mini with a fluffy trim","regina"],["Chunky knit sweater + slippers","iris"],["Sleek coat + big sunglasses, even in snow","amanda"],["Pigtails + a cute little hat","cindy"]],
+["A holiday party gets awkward. You...",["Grab the mic and start a performance","regina"],["Stay quiet... until someone asks you to sing","jovie"],["Make a joke so fast everyone forgets","lorelai"],["Leave early. Feelings can wait until January","amanda"]],
+["Your winter drink?",["Coffee. Five of them.","lorelai"],["Hot cocoa with candy canes","cindy"],["Something fancy at a cute pub","iris"],["Diet anything, no whip","regina"]],
+["Someone says “holiday spirit is fake.”",["Change their mind with pure kindness","cindy"],["Quietly agree, then secretly start loving it","jovie"],["Disagree in a long heartfelt speech","iris"],["Roll your eyes, you have work to do","amanda"]],
+["Your love life this winter is...",["Hoping my ex finally notices me","iris"],["Too busy with my career, honestly","amanda"],["A cute stranger who brings me cocoa","jovie"],["Whoever I decide, obviously","regina"]],
+["Your best quality?",["I’m the funniest person in any room","lorelai"],["I can make anyone feel included","cindy"],["I’m a total boss","amanda"],["I have a secret amazing voice","jovie"]],
+["Pick a winter movie night snack.",["Every candy at once + pizza","lorelai"],["Christmas cookies I baked","cindy"],["Popcorn + a glass of wine + tissues","iris"],["Nothing, I’m going out","regina"]],
+["What do you want most this season?",["To be truly seen","iris"],["To slow down for once","amanda"],["To find someone who gets me","jovie"],["Everyone together, smiling","cindy"]],
 ];
-const R={elle:["Elle Woods","Bright, determined and underestimated at your own risk. Cute things and serious goals absolutely coexist."],rory:["Rory Gilmore","Thoughtful, observant and quietly intense. You romanticize the little things."],london:["London Tipton","A little dramatic, extremely memorable, and somehow always the main event."],lizzie:["Lizzie McGuire","Relatable chaos with a good heart. You overthink, recover, and keep going."]};
-let i=0,s={elle:0,rory:0,london:0,lizzie:0};
+const R={
+lorelai:["Lorelai Gilmore","You can smell snow coming, you run on coffee, and you’re the funniest person in Stars Hollow. Snow days are basically a holiday for you."],
+jovie:["Jovie","A little guarded at first, but you have a beautiful voice and a huge heart. Once you start singing, everybody else joins in."],
+iris:["Iris Simpkins","A hopeless romantic in a snowy cottage. You feel everything deeply, and this is the winter you finally pick yourself."],
+amanda:["Amanda Woods","A career queen who could cut a movie trailer of her own life. You need a cozy break more than you’ll admit."],
+cindy:["Cindy Lou Who","Pure holiday spirit. You see the good in everyone, even a grumpy green guy on a mountain."],
+regina:["Regina George","Jingle Bell Rock iconic. You run the winter social calendar, and the holiday show is yours."]};
+let i=0,s={};
+function reset(){s={};Object.keys(R).forEach(k=>s[k]=0)}
+reset();
 function begin(){qStart.classList.add('hidden');qPlay.classList.remove('hidden');show()}
 function show(){const q=Q[i];qCount.textContent=`QUESTION ${i+1} / ${Q.length}`;question.textContent=q[0];bar.style.width=`${i/Q.length*100}%`;answers.innerHTML='';q.slice(1).forEach(a=>{const b=document.createElement('button');b.className='answer';b.textContent=a[0];b.onclick=()=>pick(a[1]);answers.appendChild(b)})}
 function pick(k){s[k]++;i++;i>=Q.length?finish():show()}
 function finish(){qPlay.classList.add('hidden');qDone.classList.remove('hidden');const k=Object.keys(s).sort((a,b)=>s[b]-s[a])[0];resultName.textContent=R[k][0];resultText.textContent=R[k][1];tone(1080,.13)}
-function restart(){i=0;s={elle:0,rory:0,london:0,lizzie:0};qDone.classList.add('hidden');qStart.classList.remove('hidden')}
+function restart(){i=0;reset();qDone.classList.add('hidden');qStart.classList.remove('hidden')}
 </script></body></html>
