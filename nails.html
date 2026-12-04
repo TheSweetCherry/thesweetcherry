@@ -1,112 +1,173 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cherry Nail Salon ✦ TheSweetCherry</title>
 <link rel="stylesheet" href="styles.css">
 <style>
 .nl-body{background:linear-gradient(rgba(20,35,74,.3),rgba(20,35,74,.3)),url('blue-leopard.jpg') center/900px auto repeat fixed}
-.salon{width:min(1150px,97vw);margin:22px auto 60px;padding:14px;border:5px solid var(--wine);box-shadow:0 0 0 6px #f7a8cf,0 0 0 10px #fff,0 0 30px rgba(188,213,239,.9);
-  background:linear-gradient(#ffe9f3,#ffd3e6)}
+.salon{width:min(1220px,98vw);margin:22px auto 60px;padding:14px;border:5px solid var(--wine);box-shadow:0 0 0 6px #f7a8cf,0 0 0 10px #fff,0 0 30px rgba(188,213,239,.9);background:linear-gradient(#ffe9f3,#ffd3e6);position:relative}
 .salon-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .salon-top h1{margin:0;font-family:Georgia,serif;font-style:italic;color:#d4377f;font-size:clamp(28px,4vw,40px);text-shadow:2px 2px 0 #fff}
 .salon-top a{color:#d4377f;font-weight:900;font-size:13px}
-.layout{display:grid;grid-template-columns:200px minmax(0,1fr) 270px;gap:12px;align-items:start}
+.hidden{display:none!important}
 .box{background:#fff;border:3px solid #f7a8cf;border-radius:16px;box-shadow:0 4px 0 rgba(212,55,127,.2);padding:10px}
 .box h3{margin:0 0 8px;font-family:Georgia,serif;font-style:italic;color:#d4377f;font-size:18px}
-.order{display:flex;gap:10px;align-items:center}
-#client{width:84px;flex:none}
-#client svg{width:84px;height:84px}
-.order b{display:block;color:#5a2350;font-size:15px}.order small{font-weight:900;letter-spacing:1px;color:#d4377f;font-size:10px}
-.order p{margin:3px 0 0;font-size:12px;color:#7a4a70;font-style:italic}
-.rack{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;padding:6px;border-radius:10px;background:linear-gradient(#ffd3e6,#f7a8cf)}
-.bottle{border:0;background:none;padding:2px;border-radius:8px}
+.pill{border:0;border-radius:999px;padding:11px 24px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(#ffb3d6,#e85fa8);box-shadow:0 4px 0 #a8357c,inset 0 2px 0 rgba(255,255,255,.6);letter-spacing:1px;cursor:pointer}
+.pill:active{transform:translateY(2px);box-shadow:0 2px 0 #a8357c}
+.pill.ghost{background:#fff;color:#c43f8e;box-shadow:0 4px 0 #e7a3c9}
+.pill.blue{background:linear-gradient(#bfe0ff,#5d93e6);box-shadow:0 4px 0 #2b56a6}
+.pill:disabled{opacity:.45;cursor:not-allowed}
+/* start */
+.start{text-align:center;padding:10px 0 20px;background:url('salon-bg.jpg') center/cover;border-radius:18px;border:3px solid #f7a8cf}
+.start .card{display:inline-block;background:rgba(255,255,255,.95);border-radius:20px;padding:16px 22px;margin-top:14px;max-width:760px}
+.start h2{margin:0 0 4px;color:#d4377f;font-family:Georgia,serif;font-style:italic;font-size:30px}
+.start p{margin:4px 0 12px;color:#7a4a70}
+.techs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tech{width:130px;border:3px solid #f7c4dc;border-radius:16px;background:#fff;padding:6px;cursor:pointer;font-weight:900;color:#9a4a80}
+.tech img{width:100%;height:150px;object-fit:contain}
+.tech.on{border-color:#d4377f;box-shadow:0 0 0 4px #ffc4e1}
+.timecard{display:inline-block;margin:12px 0 4px;background:#fffbe8;border:2px dashed #d9b44a;border-radius:6px;padding:6px 14px;font-family:"Courier New",monospace;font-weight:900;color:#6b5320}
+/* hud */
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:3px solid #f7a8cf;border-radius:16px;padding:6px 12px;margin-bottom:8px;font-weight:900;color:#5a2350}
+.hud img{width:44px;height:44px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid #f7a8cf;background:#ffe9f3}
+.hud .clock{background:#1b1720;color:#7dff9a;font-family:"Courier New",monospace;padding:4px 10px;border-radius:8px;font-size:20px}
+.hud .stat{font-size:14px}.hud .stat b{color:#d4377f;font-size:18px}
+.hud .sp{flex:1}
+/* lobby */
+.lobby{position:relative;height:290px;border-radius:18px;overflow:hidden;border:3px solid #f7a8cf;background:url('salon-bg.jpg') center 62%/cover;margin-bottom:8px}
+.lobby .floor{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(transparent,rgba(90,35,80,.25))}
+.lobby .tag{position:absolute;right:10px;bottom:8px;background:rgba(255,255,255,.9);border-radius:10px;padding:4px 10px;font-weight:900;font-size:12px;color:#d4377f}
+.door{position:absolute;right:10px;top:8px;font-size:30px;transition:transform .2s}
+.door.ring{animation:ring .25s 5}
+@keyframes ring{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+.waiter{position:absolute;bottom:2px;width:150px;text-align:center;cursor:pointer;transition:left .8s ease,opacity .6s,transform .6s}
+.waiter img{height:178px;display:block;margin:0 auto;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.waiter .nm{display:inline-block;background:#fff;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:900;color:#5a2350}
+.waiter .bar{height:7px;background:#fff;border-radius:6px;overflow:hidden;margin:2px 10px;border:1px solid #d9a}
+.waiter .bar div{height:100%;transition:width .9s linear,background .5s}
+.waiter:hover img{transform:translateY(-4px)}
+.waiter.enter{transform:translateX(300px);opacity:0}
+.waiter.leave{transform:translateX(400px);opacity:0}
+.bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#5a2350;border:3px solid #d4377f;border-radius:14px;padding:6px 10px;font-size:15px;line-height:1.25;font-weight:900;width:210px;box-shadow:0 3px 0 rgba(212,55,127,.3);z-index:3;animation:bpop .25s}
+@keyframes bpop{from{transform:translateX(-50%) scale(.4)}}
+.callme{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#d4377f;color:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px;animation:pulse 1s infinite;z-index:4}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.08)}}
+/* work */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr) 270px;gap:10px;align-items:start}
+.client{position:relative;min-height:330px}
+.client .empty{text-align:center;color:#a0709a;font-weight:900;padding:60px 10px}
+.client .who{display:flex;gap:6px;align-items:flex-end}
+.client .who img{height:230px}
+.client .say{background:#fff0f7;border:3px solid #d4377f;border-radius:14px;padding:8px 10px;font-size:17px;line-height:1.3;color:#5a2350;font-weight:700;margin-top:6px}
+.target{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px;color:#7a4a70;font-weight:900}
+.target svg{width:60px;height:92px;background:#ffe9f3;border-radius:10px}
+.chips span{display:inline-block;background:#ffe3f0;border-radius:999px;padding:3px 10px;margin:3px 2px;font-size:14px;font-weight:900;color:#5a2350}
+.svc{height:9px;background:#ffe3f0;border-radius:6px;overflow:hidden;margin-top:6px}
+.svc div{height:100%;background:linear-gradient(90deg,#ff5c8a,#ffb3d6,#7dff9a);transition:width 1s linear}
+.rack{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:6px;padding:6px;border-radius:10px;background:linear-gradient(#ffd3e6,#f7a8cf)}
+.bottle{border:0;background:none;padding:2px;border-radius:8px;cursor:pointer}
 .bottle svg{width:100%;height:auto;display:block}
 .bottle:hover{transform:translateY(-3px)}
 .bottle.on{background:#fff;box-shadow:0 0 0 2px #d4377f}
-.stage{position:relative;border-radius:18px;overflow:hidden;background:
-  radial-gradient(ellipse at 50% 100%,#fff 0 40%,transparent 41%),
-  repeating-linear-gradient(90deg,#ffeaf4 0 30px,#ffe0ef 30px 60px);border:3px solid #f7a8cf}
+.remover{margin-top:8px;width:100%;display:flex;align-items:center;gap:8px;border:2px solid #f7c4dc;background:#fff;border-radius:12px;padding:5px 8px;font-weight:900;color:#9a4a80;cursor:pointer}
+.remover.on{border-color:#d4377f;background:#fff0f7}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#fff 0 40%,transparent 41%),repeating-linear-gradient(90deg,#ffeaf4 0 30px,#ffe0ef 30px 60px);border:3px solid #f7a8cf}
 #handsSvg{display:block;width:100%;height:auto}
 .finger{cursor:pointer}
 .finger:hover .nail{filter:brightness(1.08) drop-shadow(0 0 3px #fff)}
+.locked .finger{cursor:not-allowed}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.85);border-top:2px dashed #f7a8cf;flex-wrap:wrap;font-size:12px;color:#7a4a70;font-weight:900}
 .toolbar .btn{padding:6px 10px;font-size:12px}
-.tabs{display:flex;gap:4px;margin-bottom:8px}
-.tabbtn{flex:1;border:2px solid #f7a8cf;background:#ffe9f3;color:#d4377f;font-weight:900;border-radius:10px 10px 0 0;padding:7px 4px;font-size:12px}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:3px;margin-bottom:8px}
+.tabbtn{flex:1;border:2px solid #f7a8cf;background:#ffe9f3;color:#d4377f;font-weight:900;border-radius:10px 10px 0 0;padding:7px 2px;font-size:11px;cursor:pointer}
 .tabbtn.on{background:#fff;border-bottom-color:#fff}
 #opts h4{margin:8px 0 6px;font-size:11px;letter-spacing:2px;color:#d4377f;text-align:center}
 .hint{font-size:11px;text-align:center;color:#a0709a;margin:0 0 6px}
-.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.opt{width:72px;border:2px solid #f7c4dc;border-radius:10px;background:#fff;padding:4px;display:grid;justify-items:center;gap:2px;font-size:10px;font-weight:900;color:#9a4a80}
+.opts{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.opt{width:70px;border:2px solid #f7c4dc;border-radius:10px;background:#fff;padding:4px;display:grid;justify-items:center;gap:2px;font-size:10px;font-weight:900;color:#9a4a80;cursor:pointer}
 .opt svg{width:34px;height:34px}.opt b{font-size:24px;line-height:34px}
 .opt.on{border-color:#d4377f;background:#fff0f7;box-shadow:0 0 0 2px #ffc4e1}
-.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e7b6d2}
-.sw.on{box-shadow:0 0 0 3px #d4377f}
-.remover{margin-top:10px;width:100%;display:flex;align-items:center;gap:8px;border:2px solid #f7c4dc;background:#fff;border-radius:12px;padding:6px 8px;font-weight:900;color:#9a4a80}
-.remover.on{border-color:#d4377f;background:#fff0f7}
-.remover span{font-size:26px}
-.actions{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.done{font-size:17px!important;padding:12px 26px!important;border-radius:22px}
-.result{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);width:min(360px,90%);background:#fff;border:4px solid #d4377f;border-radius:18px;padding:10px 14px;text-align:center;box-shadow:0 6px 0 rgba(212,55,127,.3);z-index:3;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
-.result .pct{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:46px;line-height:1;color:#d4377f}
-.result h3{margin:2px 0;color:#5a2350}
-.result ul{list-style:none;padding:0;margin:4px 0 0;font-size:12px;color:#7a4a70;text-align:left}
-.result li:before{content:"♡ ";color:#d4377f}
-.result .x{position:absolute;right:6px;top:6px;padding:0 7px}
-.stage.happy #handsSvg{animation:wiggle .5s ease 3}
-@keyframes wiggle{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
-.stage.happy:after{content:"✦ ♡ ✦ ♡ ✦";position:absolute;left:0;right:0;bottom:30%;text-align:center;font-size:30px;color:#ff7fb6;animation:float 1.6s ease-out infinite;pointer-events:none}
-@keyframes float{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-80px)}}
-.stage.sad #handsSvg{filter:saturate(.6)}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.stage-col{order:-1}.rack{grid-template-columns:repeat(8,1fr)}}
-
+/* reaction + modal */
+.react{position:absolute;inset:0;z-index:6;background:rgba(90,35,80,.35);display:flex;align-items:center;justify-content:center}
+.react .card{background:#fff;border:4px solid #d4377f;border-radius:20px;padding:14px 18px;width:min(520px,92%);display:flex;gap:12px;align-items:center;animation:bpop2 .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bpop2{from{transform:scale(.6);opacity:0}}
+.react img{height:240px}
+.react .pct{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:46px;line-height:1;color:#d4377f}
+.react h3{margin:2px 0;color:#5a2350;font-size:17px}
+.react .q{font-style:italic;color:#5a2350;font-size:18px;font-weight:700;margin:4px 0}
+.react ul{list-style:none;padding:0;margin:4px 0 8px;font-size:15px;color:#7a4a70}
+.react li.bad:before{content:"✗ ";color:#e0456e}.react li.good:before{content:"✓ ";color:#2f9e5f}
+.react .tip{font-weight:900;color:#2f9e5f}
+.evt .card{flex-direction:column;text-align:center}
+.evt .two{display:flex;gap:10px;justify-content:center;align-items:flex-end}
+.evt .two img{height:200px}
+.evt .lines p{margin:6px 0;font-size:18px;color:#5a2350}
+.evt .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+/* end */
+.end{text-align:center;background:url('salon-bg.jpg') center/cover;border-radius:18px;border:3px solid #f7a8cf;padding:20px}
+.end .card{display:inline-block;background:rgba(255,255,255,.96);border-radius:20px;padding:18px 26px;max-width:620px}
+.end h2{margin:0;color:#d4377f;font-family:Georgia,serif;font-style:italic;font-size:32px}
+.end .row{display:flex;gap:14px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.end .row div{background:#ffe9f3;border-radius:14px;padding:8px 14px;font-weight:900;color:#5a2350}
+.end .row b{display:block;font-size:26px;color:#d4377f}
+.end .tech-say{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0}
+.end .tech-say img{height:150px}
+.end .tech-say p{background:#fff0f7;border:2px solid #f7a8cf;border-radius:14px;padding:8px 12px;font-weight:900;color:#5a2350;max-width:300px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.stage-col{order:-1}.rack{grid-template-columns:repeat(9,1fr)}.lobby{height:200px}.waiter img{height:140px}.waiter{width:90px}}
+.ringing{transform-origin:50% 90%;animation:ring2 .14s linear infinite alternate;filter:drop-shadow(0 6px 8px rgba(60,20,50,.3))}@keyframes ring2{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 </style>
-</head>
+<link rel="stylesheet" href="type.css"></head>
 <body class="nl-body">
-<nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
-<div class="salon">
+<nav class="site-nav"><a href="index.html">home</a><a href="girls.html">the girls</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
+<div class="salon" id="salon">
   <div class="salon-top"><h1>💅 Cherry Nail Salon</h1><a href="games.html">« all games</a></div>
-  <div class="layout">
-    <aside>
-      <div class="box">
-        <h3>today’s client</h3>
-        <div class="order"><div id="client"></div><div><small>SHE WANTS</small><b><span id="orderIcon"></span> <span id="orderName"></span></b><p id="orderAsk"></p></div></div>
-        <button class="btn ice" id="newOrder" style="width:100%;margin-top:8px;font-size:12px">↻ next client</button>
-      </div>
-      <div class="box" style="margin-top:12px">
-        <h3>nail polish</h3>
-        <div class="rack" id="rack"></div>
-        <button class="remover" id="remover"><span>🧴</span>polish remover</button>
-      </div>
-    </aside>
 
-    <section class="stage-col">
-      <div class="stage" id="stage">
-        <svg id="handsSvg" viewBox="40 40 720 480" role="img" aria-label="two hands with nails to paint"><defs id="defs"></defs><g id="hands"></g></svg>
-        <div class="result hidden" id="result" role="status">
-          <button class="btn x" onclick="this.parentNode.classList.add('hidden')" aria-label="close">×</button>
-          <div class="pct" id="rPct"></div><h3 id="rTitle"></h3><ul id="rNotes"></ul>
+  <section id="scStart" class="start">
+    <div class="card">
+      <h2>who’s working today?</h2>
+      <p>Pick your nail tech, clock in, and keep EVERY client happy. They don’t wait forever… 😤</p>
+      <div class="techs" id="techs"></div>
+      <div class="timecard" id="timecard">DAY 1 · SHIFT 9:00 AM – 6:00 PM</div><br>
+      <button class="pill" id="clockIn" disabled>⏰ CLOCK IN</button>
+    </div>
+  </section>
+
+  <section id="scShift" class="hidden">
+    <div class="hud"><img id="techImg" alt=""><span id="techName"></span><span class="clock" id="clock">9:00 AM</span><span class="stat">tips <b id="tips">$0</b></span><span class="stat">★ <b id="stars">–</b></span><span class="stat">happy <b id="nHappy">0</b></span><span class="stat">walked out <b id="nLeft">0</b></span><span class="sp"></span><span class="stat">day <b id="dayN">1</b></span></div>
+    <div class="lobby" id="lobby"><div class="floor"></div><div class="tag">waiting area · click a client to call her in</div><div class="door" id="door">🔔</div></div>
+    <div class="layout">
+      <aside>
+        <div class="box client" id="client"></div>
+        <div class="box" style="margin-top:8px">
+          <h3 style="font-size:15px;margin:0">nail polish</h3>
+          <div class="rack" id="rack"></div>
+          <button class="remover" id="remover"><span style="font-size:22px">🧴</span>polish remover</button>
         </div>
-        <div class="toolbar"><span id="toolName"></span><button class="btn" id="allBtn">paint all 10 nails</button></div>
-      </div>
-      <div class="actions">
-        <button class="btn" id="resetBtn">RESET ♥</button>
-        <button class="btn hot done" id="doneBtn">💅 DONE!</button>
-      </div>
-    </section>
+      </aside>
+      <section class="stage-col">
+        <div class="stage" id="stage">
+          <svg id="handsSvg" viewBox="0 0 1000 600" role="img" aria-label="the client's hands"><defs id="defs"></defs><g id="hands"></g></svg>
+          <div class="toolbar"><span id="toolName"></span><button class="btn" id="allBtn">do all 10 nails</button></div>
+        </div>
+        <div class="actions"><button class="pill ghost" id="resetBtn">RESET</button><button class="pill" id="doneBtn">💅 DONE!</button></div>
+      </section>
+      <aside class="box">
+        <div class="tabs" id="tab" data-on="art">
+          <button class="tabbtn" data-tab="art">nail art</button>
+          <button class="tabbtn" data-tab="designs">tips + bling</button>
+          <button class="tabbtn" data-tab="rings">rings</button>
+          <button class="tabbtn" data-tab="shape">shape</button>
+        </div>
+        <div id="opts"></div>
+      </aside>
+    </div>
+  </section>
 
-    <aside class="box">
-      <div class="tabs" id="tab" data-on="designs">
-        <button class="tabbtn" data-tab="designs">designs</button>
-        <button class="tabbtn" data-tab="rings">rings</button>
-        <button class="tabbtn" data-tab="shape">shape</button>
-      </div>
-      <div id="opts"></div>
-    </aside>
-  </div>
+  <section id="scEnd" class="end hidden"></section>
+  <div class="react hidden" id="react"></div>
 </div>
 <script src="common.js"></script>
 <script src="gamesound.js"></script>

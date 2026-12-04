@@ -1,0 +1,44 @@
+/* type.css: the Y2K lettering for every page (logo style F family).
+   puffy bubble = page titles + buttons, glossy script = section/card titles,
+   chewy = tags, menus + small headings, handwriting = subtext, poster = stickers,
+   round = reading text */
+@font-face{font-family:Bagel;src:url(fonts/bagel-fat-one-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Shrik;src:url(fonts/shrikhand-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Chewy;src:url(fonts/chewy-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Gochi;src:url(fonts/gochi-hand-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sniglet;src:url(fonts/sniglet-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sniglet;font-weight:800;src:url(fonts/sniglet-latin-800-normal.woff2) format('woff2');font-display:swap}
+:root{--t-hot:#ff3fa4;--t-pink:#ff7cc2;--t-plum:#4a1450}
+
+/* reading text */
+body{font-family:Sniglet,Tahoma,Verdana,sans-serif}
+
+/* page titles: puffy bubble letters */
+.y2k-title,.dg-top h1,.salon-top h1,h2.big{font-family:Bagel,Tahoma,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;color:#fff!important;
+  -webkit-text-stroke:5px var(--t-hot);paint-order:stroke fill;text-shadow:5px 6px 0 var(--t-plum),0 0 22px rgba(255,255,255,.6)!important}
+.dg-top h1,.salon-top h1{-webkit-text-stroke:4px var(--t-hot);text-shadow:4px 4px 0 var(--t-plum)!important}
+
+/* section + card titles: glossy retro script */
+.game-card h2,.blog-card h2,.post-view h2,.result-card h2,.nb-head h2,.nb-post h3,.comments h3,.post-link b,.side h3,
+#qStart h2,.card h2,.card h3,.window h2,.verdict .pct{font-family:Shrik,Georgia,serif!important;font-style:normal!important;font-weight:400!important;color:var(--t-hot)!important;
+  -webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #ffb3d9,3px 5px 0 var(--t-plum)!important;letter-spacing:0!important}
+
+/* window bars, menus, tags, small headings: chewy */
+.window-title,.site-nav a,.flip-title,.side-tab,.girl-card b,.pol-cap,.post-sign,.game-card .tags{font-family:Chewy,Tahoma,sans-serif!important;font-style:normal!important;letter-spacing:.02em}
+.site-nav a{font-size:1.08em}
+
+/* subtext: handwriting in a tilted pill */
+.sub,.arcade .sub,.meet .sub,#taglineTxt{font-family:Gochi,Tahoma,sans-serif!important;font-size:1.25em!important;font-weight:400!important}
+.arcade .sub,.meet .sub{border-radius:30px!important;transform:rotate(-1.2deg)}
+
+/* buttons */
+.btn,.pill,.xpbtn{font-family:Bagel,Tahoma,sans-serif!important;font-weight:400!important;letter-spacing:.02em}
+
+/* stickers */
+.tag,.new,.edition{font-family:Anton,Impact,sans-serif!important;letter-spacing:.05em}
+.blog-date,.post-link small{font-family:Gochi,monospace!important;font-size:1.05em}
+.post-body,.rich,.post-view p,.blog-card p{font-family:Sniglet,Tahoma,sans-serif!important}
+
+/* every page except home: the icy glitter wallpaper, fixed */
+body:not(.home-body){background:url('icy-glitter.jpg') center/600px auto repeat fixed!important}
