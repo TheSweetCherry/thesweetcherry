@@ -13,19 +13,19 @@
   .co-bub .co-row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px}
   .co-bub button{font:400 14px Bagel,Tahoma,sans-serif;border:2px solid #4a1450;border-radius:14px;background:#ffd6ec;color:#4a1450;padding:3px 10px;cursor:pointer}
   .co-bub .co-skip{background:#fff;opacity:.75}
-  .co-bub .co-n{font-size:12px;opacity:.7}`;
+  .co-bub .co-n{font-size:12px;opacity:.7}
+  .co-x{position:fixed;right:14px;top:14px;pointer-events:auto;font:400 16px Bagel,Tahoma,sans-serif;background:#fff;color:#4a1450;border:3px solid #4a1450;border-radius:20px;padding:6px 14px;box-shadow:3px 4px 0 #ff3fa4;cursor:pointer;z-index:1}`;
   let st = null;
   function ensureCss() { if (document.getElementById('coCss')) return; const s = document.createElement('style'); s.id = 'coCss'; s.textContent = css; document.head.appendChild(s) }
   function elOf(x) { try { return typeof x === 'function' ? x() : document.querySelector(x) } catch (e) { return null } }
-  function stop() { if (!st) return; cancelAnimationFrame(st.raf); st.wrap.remove(); const f = st.onEnd; st = null; f && f() }
+  function stop() { if (!st) return; cancelAnimationFrame(st.raf); removeEventListener('keydown', st.key); st.wrap.remove(); const f = st.onEnd; st = null; f && f() }
   function show(i) {
     if (!st) return;
     if (i >= st.steps.length) return stop();
     const step = st.steps[i]; st.i = i; st.t0 = performance.now();
     if (step.skipIf && step.skipIf()) return show(i + 1);
     st.bub.innerHTML = `<div class="co-arrow">▼</div><div>${step.text}</div><div class="co-row"><span class="co-n">${i + 1}/${st.steps.length}</span><span>${step.done ? '' : '<button class="co-next">next ♡</button>'} <button class="co-skip">skip guide</button></span></div>`;
-    const nx = st.bub.querySelector('.co-next'); if (nx) nx.onclick = () => show(i + 1);
-    st.bub.querySelector('.co-skip').onclick = stop;
+
     step.enter && step.enter();
     setTimeout(() => { const e = elOf(step.el); if (e) { const r = e.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 20) e.scrollIntoView({ behavior: 'smooth', block: 'center' }) } }, 60);
   }
@@ -51,8 +51,12 @@
       const wrap = document.createElement('div'); wrap.className = 'co-wrap';
       const ring = document.createElement('div'); ring.className = 'co-ring';
       const bub = document.createElement('div'); bub.className = 'co-bub';
-      wrap.append(ring, bub); document.body.appendChild(wrap);
+      const x = document.createElement('button'); x.className = 'co-x'; x.textContent = '✕ close guide';
+      wrap.append(ring, bub, x); document.body.appendChild(wrap);
       st = { steps, wrap, ring, bub, i: 0, onEnd: opts.onEnd };
+      const act = e => { const t = e.target; if (t.closest('.co-skip') || t.closest('.co-x')) { e.preventDefault(); e.stopPropagation(); stop() } else if (t.closest('.co-next')) { e.preventDefault(); e.stopPropagation(); show(st.i + 1) } };
+      bub.addEventListener('pointerdown', act); x.addEventListener('pointerdown', act);
+      st.key = e => { if (e.key === 'Escape') stop() }; addEventListener('keydown', st.key);
       show(0); st.raf = requestAnimationFrame(frame);
     },
     stop, get on() { return !!st }

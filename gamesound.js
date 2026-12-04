@@ -86,7 +86,7 @@ window.GameSound = (() => {
   }
 
   /* ---------- real tracks (mp3) with seamless crossfade loop ---------- */
-  const TRACKS = { snow: 'music-winter.mp3', hype: 'music-grwm.mp3', salon: 'music-salon.mp3', run: 'music-chase.mp3', girls: 'music-girls.mp3' };
+  const TRACKS = { snow: 'music-winter.mp3', hype: 'music-grwm.mp3', salon: 'music-salon.mp3', run: 'music-chase.mp3', girls: 'music-girls-v2.mp3' };
   const TVOL = { girls: .1, run: .35 };
   let track = null, tA = null, tB = null, tCur = null, tVol = .45, tDuck = 1, tTimer = null;
   function tSet() { [tA, tB].forEach(a => { if (a) a.volume = Math.max(0, Math.min(1, (a._f || 0) * tVol * tDuck * (musicOn ? 1 : 0))) }) }
