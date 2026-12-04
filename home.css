@@ -23,8 +23,8 @@
 @keyframes twinkle{50%{filter:drop-shadow(0 0 8px #fff6c4) brightness(1.15)}}
 
 /* desktop icons */
-.icons{display:flex;flex-wrap:wrap;gap:6px 10px;padding:0 6px 10px}
-.dicon{width:92px;display:grid;justify-items:center;gap:4px;padding:6px 2px;border:1px dashed transparent;background:none;color:#fff;font:inherit;text-align:center}
+.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:4px 6px 12px}
+.dicon{width:104px;display:grid;justify-items:center;gap:4px;padding:6px 2px;border:1px dashed transparent;background:none;color:#fff;font:inherit;text-align:center}
 .dicon .ico{width:50px;height:50px;display:grid;place-items:center;font-size:30px;border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(188,213,239,.55));box-shadow:0 2px 0 rgba(20,35,74,.35),inset 0 1px 0 #fff}
 .dicon b{font-size:11px;padding:1px 4px;text-shadow:1px 1px 0 #13224a,0 0 4px #13224a}
 .dicon:hover b,.dicon:focus b{background:#2b56a6;text-shadow:none}
@@ -164,3 +164,8 @@ body.home-body[data-wall="snow"] .home-shell{box-shadow:0 0 0 5px #fff,0 0 0 9px
 .nb-thumb:before{content:"";position:absolute;left:50%;top:-9px;width:52px;height:16px;transform:translateX(-50%) rotate(-5deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px),#f5a8c6;opacity:.9}
 .nb-thumb img{display:block;width:120px;height:120px;object-fit:cover}
 @media(max-width:600px){.nb-thumb img{width:84px;height:84px}}
+
+.dicon .ico:has(img){width:78px;height:78px;background:none;box-shadow:none;border-radius:0}
+.dicon .ico img{width:78px;height:78px;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px rgba(20,35,74,.45));transition:transform .15s}
+.dicon:hover .ico img{transform:translateY(-3px) rotate(-3deg) scale(1.06)}
+@media(max-width:700px){.dicon{width:80px}.dicon .ico:has(img){width:56px;height:56px}.dicon .ico img{width:56px;height:56px}}

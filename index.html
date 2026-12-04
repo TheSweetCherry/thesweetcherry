@@ -1,24 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TheSweetCherry ❄ winter edition</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TheSweetCherry ❄ winter edition</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><style>.site-logo{margin:4px auto 0;line-height:0}.logo-flip{background:none;border:0;padding:0;cursor:pointer;perspective:1200px;width:min(480px,82vw);animation:logobob 4s ease-in-out infinite}.lf-in{display:grid;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}.logo-flip.on .lf-in{transform:rotateY(180deg)}.lf-in img{grid-area:1/1;width:100%;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 6px 10px rgba(10,20,50,.45))}.lf-back{transform:rotateY(180deg)}@keyframes logobob{50%{transform:translateY(-4px) rotate(-1deg)}}</style><link rel="stylesheet" href="type.css"></head>
 <body class="home-body">
 <div class="home-shell">
   <header class="home-header">
     <div class="edition" id="editionTxt">❄ fall / winter '06 edition ❄</div>
-    <h1 class="y2k-title">TheSweetCherry</h1>
+    <h1 class="site-logo"><button class="logo-flip" id="logoFlip" aria-label="The Sweet Cherry: tap to flip the logo"><span class="lf-in"><img class="lf-front" src="logo-winter.png" onerror="this.onerror=null;this.src='logo.png'" alt="The Sweet Cherry"><img class="lf-back" src="logo.png" alt=""></span></button></h1>
     <p id="taglineTxt">welcome to my cozy little corner of the internet ♡ grab a hot cocoa</p>
   </header>
-  <nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
+  <nav class="site-nav"><a href="index.html">home</a><a href="girls.html">the girls</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
 
   <!-- the "desktop" -->
   <div class="desktop" id="desktop">
     <div class="lights" aria-hidden="true"></div>
 
     <div class="icons">
-      <a class="dicon" href="games.html"><span class="ico">💻</span><b>My Games</b></a>
-      <a class="dicon" href="photobooth.html"><span class="ico">📸</span><b>photobooth.exe</b></a>
-      <a class="dicon" href="quiz.html"><span class="ico">💌</span><b>quiz.exe</b></a>
-      <a class="dicon" href="blog.html"><span class="ico">📝</span><b>myblog.txt</b></a>
-      <a class="dicon spotify-out" href="https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB" target="_blank" rel="noopener"><span class="ico">💿</span><b>playlist.mp3</b></a>
-      <button class="dicon" id="trash"><span class="ico">🗑</span><b>Recycle Bin</b></button>
+      <a class="dicon" href="girls.html"><span class="ico"><img src="icon-girls.png" alt=""></span><b>the girls</b></a>
+      <a class="dicon" href="games.html"><span class="ico"><img src="icon-ds.png" alt=""></span><b>My Games</b></a>
+      <a class="dicon" href="photobooth.html"><span class="ico"><img src="icon-strip.png" alt=""></span><b>photobooth.exe</b></a>
+      <a class="dicon" href="quiz.html"><span class="ico"><img src="icon-letsbook.png" alt=""></span><b>quiz.exe</b></a>
+      <a class="dicon" href="blog.html"><span class="ico"><img src="icon-phone.png" alt=""></span><b>myblog.txt</b></a>
+      <a class="dicon spotify-out" href="https://open.spotify.com/playlist/78RdmtqMBcRpXrgFUUf9IB" target="_blank" rel="noopener"><span class="ico"><img src="icon-ipod.png" alt=""></span><b>playlist.mp3</b></a>
+      <button class="dicon" id="trash"><span class="ico"><img src="icon-trash.png" alt=""></span><b>Recycle Bin</b></button>
     </div>
 
     <main class="home-main">
@@ -144,7 +145,7 @@
       <div class="startmenu hidden" id="startMenu">
         <div class="sm-side">TheSweetCherry <b>XP</b></div>
         <div class="sm-items">
-          <a href="games.html">💻 My Games</a><a href="photobooth.html">📸 Photobooth</a><a href="quiz.html">💌 Let's Quiz!</a><a href="blog.html">📝 My Blog</a>
+          <a href="girls.html">👯 Meet the Girls</a><a href="games.html">💻 My Games</a><a href="photobooth.html">📸 Photobooth</a><a href="quiz.html">💌 Let's Quiz!</a><a href="blog.html">📝 My Blog</a>
           <hr><button id="smBeautiful">♡ remind me something</button>
         </div>
       </div>
@@ -168,12 +169,12 @@ let lastFortune=-1;
 pickCherry.onclick=()=>{let n;do{n=Math.floor(Math.random()*fortunes.length)}while(n===lastFortune&&fortunes.length>1);lastFortune=n;fortune.textContent=fortunes[n];fortune.classList.remove('pop');void fortune.offsetWidth;fortune.classList.add('pop');pickCherry.textContent='pick another ✦';tone(1080+Math.random()*200,.1)};
 
 /* wallpaper (display properties) */
-(()=>{let saved='snow';try{saved=localStorage.getItem('tscWall')||'snow'}catch(_){}
+(()=>{let saved='glitter';try{saved=localStorage.getItem('tscWall2')||'glitter'}catch(_){}
  let pick=saved;
  const apply=w=>{desktop.dataset.wall=w;mscreen.dataset.wall=w;document.body.dataset.wall=w};
  const mark=()=>walls.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===pick));
  walls.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;pick=b.dataset.w;apply(pick);mark();tone(900,.05)};
- wallOk.onclick=()=>{saved=pick;apply(saved);try{localStorage.setItem('tscWall',saved)}catch(_){}tone(1200,.08)};
+ wallOk.onclick=()=>{saved=pick;apply(saved);try{localStorage.setItem('tscWall2',saved)}catch(_){}tone(1200,.08)};
  wallCancel.onclick=()=>{pick=saved;apply(saved);mark()};
  apply(saved);mark();})();
 
@@ -250,7 +251,7 @@ SiteSettings.load().then(cfg=>{
 })();
 
 /* my phone: browse the games */
-(()=>{const G=[["Winter Dress Up","dressup.html","game-dressup.jpg"],["Get Ready With Me","makeover.html","game-makeover.jpg"],["Cherry Nail Salon","nails.html","game-nails.jpg"]];let g=0;
+(()=>{const G=[["Winter Dress Up","dressup.html","game-dressup.jpg"],["Get Ready With Me","makeover.html","game-makeover.jpg"],["Cherry Nail Salon","nails.html","game-nails.jpg"],["Bag Chase","runner.html","game-runner.jpg"]];let g=0;
  const draw=()=>{phoneName.textContent=G[g][0];phoneGame.href=phOk.href=G[g][1];phoneImg.src=G[g][2];phoneDots.innerHTML=G.map((_,i)=>`<i class="${i===g?'on':''}"></i>`).join('')};
  phPrev.onclick=()=>{g=(g+G.length-1)%G.length;draw();tone(900,.04)};phNext.onclick=()=>{g=(g+1)%G.length;draw();tone(1100,.04)};
  draw();setInterval(()=>{if(!document.hidden){g=(g+1)%G.length;draw()}},5000);})();
@@ -267,4 +268,9 @@ alertOk.onclick=alertX.onclick=()=>{alertBox.classList.add('hidden');tone(1000,.
 smBeautiful.onclick=()=>{startMenu.classList.add('hidden');showAlert(sweet[Math.floor(Math.random()*sweet.length)])};
 trash.onclick=()=>showAlert('The Recycle Bin is empty. Just like my bad vibes ✦');
 try{if(!sessionStorage.getItem('tscAlert')){setTimeout(()=>showAlert(sweet[0]),2200);sessionStorage.setItem('tscAlert','1')}}catch(_){setTimeout(()=>showAlert(sweet[0]),2200)}
-</script></body></html>
+</script><script>(function(){const SP=new Audio('sparkle.mp3');SP.preload='auto';SP.volume=.6;function sparkle(){try{SP.currentTime=0;SP.play().catch(()=>{})}catch(e){}}
+const btn=document.getElementById('logoFlip');btn.onclick=function(){this.classList.toggle('on');sparkle();
+for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=['✦','✧','❄','♡'][i%4];const r=btn.getBoundingClientRect(),a=Math.random()*Math.PI*2,d=80+Math.random()*120;
+s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;color:#fff;font-size:${14+Math.random()*16}px;text-shadow:0 0 8px #ff7cc2;pointer-events:none;z-index:9999;transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .8s`;
+document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*360}deg)`;s.style.opacity='0'});setTimeout(()=>s.remove(),900)}}})();</script>
+</body></html>

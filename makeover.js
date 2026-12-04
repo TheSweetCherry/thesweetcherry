@@ -98,13 +98,13 @@ const EXTRA_DEFS = `<pattern id="pPinkPlaid" width="22" height="22" patternUnits
 
 /* ---------- the girls (original characters) ---------- */
 const GIRLS = [
-  { id: 'coco', name: 'Coco', vibe: 'pink princess', skin: { c: '#fde4d3', s: '#d9a58f' }, eyes: '#4c86c6', shape: 'round', likes: { col: ['pink', 'white', 'icy'], sty: ['girly', 'glam'] },
+  { id: 'coco', name: 'Cherry', vibe: 'pink princess', skin: { c: '#fde4d3', s: '#d9a58f' }, eyes: '#4c86c6', shape: 'round', likes: { col: ['pink', 'white', 'icy'], sty: ['girly', 'glam'] },
     look: { hair: 'straight', color: 'platinum', hl: 'none', bling: 'none', makeup: 'pop', top: 'babytee', bottom: 'pleated', shoes: 'moonboots', acc: { bag: 'baguette', wrist: 'jelly' } } },
-  { id: 'mei', name: 'Mei', vibe: 'cool + edgy', skin: { c: '#f5dcc2', s: '#cf9f7f' }, eyes: '#3a2416', shape: 'almond', likes: { col: ['black', 'purple', 'icy'], sty: ['edgy', 'street'] },
+  { id: 'mei', name: 'Yaz', vibe: 'cool + edgy', skin: { c: '#f5dcc2', s: '#cf9f7f' }, eyes: '#3a2416', shape: 'almond', likes: { col: ['black', 'purple', 'icy'], sty: ['edgy', 'street'] },
     look: { hair: 'straight', bangs: 'blunt', color: 'black', hl: 'none', bling: 'none', makeup: 'bold', top: 'mesh', bottom: 'cargo', shoes: 'kneeboots', acc: { neck: 'choker', eyes: 'shades' } } },
   { id: 'yara', name: 'Yara', vibe: 'boho sweetheart', skin: { c: '#d39a6a', s: '#a46c43' }, eyes: '#9a6a2e', shape: 'round', likes: { col: ['denim', 'white', 'pink'], sty: ['casual', 'girly'] },
     look: { hair: 'waves', color: 'caramel', hl: 'none', bling: 'none', makeup: 'natural', top: 'lacecami', bottom: 'flares', shoes: 'flipflops', acc: { ears: 'hoops' } } },
-  { id: 'nia', name: 'Nia', vibe: 'sporty glam', skin: { c: '#8e5a39', s: '#633a22' }, eyes: '#4a2a14', shape: 'round', likes: { col: ['purple', 'gold', 'green'], sty: ['sporty', 'glam', 'street'] },
+  { id: 'nia', name: 'Flo', vibe: 'glam diva', skin: { c: '#8e5a39', s: '#633a22' }, eyes: '#4a2a14', shape: 'round', likes: { col: ['purple', 'gold', 'green'], sty: ['sporty', 'glam', 'street'] },
     look: { hair: 'curls', color: 'darkbrown', hl: 'none', bling: 'none', makeup: 'icy', top: 'tube', bottom: 'trackpants', shoes: 'chunky', acc: { ears: 'hoops', neck: 'namechain' } } },
 ];
 const makeupOf = id => ({ ...LOOKS.find(l => l.id === id).m });

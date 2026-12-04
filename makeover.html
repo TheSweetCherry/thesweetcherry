@@ -1,201 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get Ready With Me ✦ TheSweetCherry</title>
 <link rel="stylesheet" href="styles.css">
-<style>
-.mk-body{background:linear-gradient(rgba(20,35,74,.3),rgba(20,35,74,.3)),url('blue-leopard.jpg') center/900px auto repeat fixed}
-.mk{width:min(1100px,97vw);margin:22px auto 60px;border:5px solid var(--wine);box-shadow:0 0 0 6px #f7a8cf,0 0 0 10px #fff,0 0 30px rgba(188,213,239,.9);
-  background:linear-gradient(160deg,#ff8cc6 0%,#e85fa8 45%,#b45fd6 100%);position:relative;overflow:hidden}
-.mk:before,.mk:after{content:"";position:absolute;border:10px solid rgba(255,255,255,.22);border-radius:8px;pointer-events:none}
-.mk:before{width:260px;height:180px;left:-40px;top:50px}.mk:after{width:220px;height:160px;right:-30px;bottom:60px;border-color:rgba(255,214,90,.3)}
-.mk-top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 6px;position:relative;z-index:1}
-.mk-top h1{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:900;color:#fff;letter-spacing:2px;font-size:clamp(22px,3.6vw,34px);text-shadow:2px 2px 0 #8d2a74,0 0 14px rgba(255,255,255,.6)}
-.mk-top a{color:#fff;font-weight:900;font-size:13px}
-.screen{position:relative;z-index:1;margin:6px 14px 14px;min-height:640px}
-.card{background:rgba(255,255,255,.96);border-radius:22px;border:4px solid #fff;box-shadow:0 6px 0 rgba(141,42,116,.35)}
-.pill{border:0;border-radius:999px;padding:11px 26px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(#ffb3d6,#e85fa8);box-shadow:0 4px 0 #a8357c,inset 0 2px 0 rgba(255,255,255,.6);letter-spacing:1px}
-.pill:active{transform:translateY(2px);box-shadow:0 2px 0 #a8357c}
-.pill:disabled{opacity:.5;cursor:not-allowed}
-.pill.blue{background:linear-gradient(#bfe0ff,#5d93e6);box-shadow:0 4px 0 #2b56a6,inset 0 2px 0 rgba(255,255,255,.6)}
-.pill.ghost{background:#fff;color:#c43f8e;box-shadow:0 4px 0 #e7a3c9}
-
-/* choose */
-.choose h2,.intro h2{text-align:center;color:#fff;font-family:"Trebuchet MS",sans-serif;font-size:clamp(26px,4vw,40px);margin:8px 0 12px;text-shadow:2px 2px 0 #8d2a74}
-.girls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.girl-card{background:rgba(255,255,255,.18);border:3px solid transparent;border-radius:18px;padding:8px 4px 10px;color:#fff;display:grid;justify-items:center;transition:transform .15s}
-.girl-card svg{width:100%;height:auto;max-height:470px}
-.girl-card b{font-size:24px;font-family:"Trebuchet MS",sans-serif;text-shadow:2px 2px 0 #8d2a74}
-.girl-card small{font-weight:900;font-size:12px}
-.girl-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.3)}
-.girl-card.on{border-color:#fff;background:rgba(255,255,255,.4);box-shadow:0 0 18px #fff}
-.center{text-align:center;margin-top:12px}
-
-/* intro */
-.intro .card{max-width:620px;margin:60px auto 0;padding:26px 30px;text-align:center;font-size:17px;line-height:1.55;color:#5a2350}
-.phone{font-size:60px;animation:buzz 1.2s infinite}
-@keyframes buzz{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}}
-
-/* studio */
-.studio{display:grid;grid-template-columns:minmax(0,1fr) 380px 54px;gap:0;align-items:stretch}
-.doll-box{position:relative;border-radius:22px 0 0 22px;overflow:hidden;background:
-  radial-gradient(ellipse at 50% 108%,rgba(255,255,255,.55) 0 30%,transparent 31%),
-  linear-gradient(#ffe1f0,#ffc4e1);min-height:600px}
-.doll-box:before{content:"";position:absolute;left:8%;top:10%;width:46%;height:36%;border:10px solid rgba(232,95,168,.25);border-radius:6px}
-.doll-box:after{content:"";position:absolute;left:24%;top:18%;width:40%;height:30%;border:10px solid rgba(255,185,90,.3);border-radius:6px}
-#studioSvg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.todo{position:absolute;left:12px;top:12px;z-index:2;background:#fff;border-radius:14px;padding:8px 12px;border:3px solid #f7a8cf;box-shadow:0 3px 0 rgba(141,42,116,.3);font-size:13px;color:#5a2350}
-.todo b{display:block;color:#c43f8e;font-size:12px;letter-spacing:1px}
-.todo ul{list-style:none;padding:0;margin:4px 0 0}
-.tonight{font-weight:900;color:#5a2350;font-size:14px}.tonight-hint{font-size:11px;color:#a0709a;font-style:italic;max-width:170px}
-.plan{display:inline-block;background:#e85fa8;color:#fff;font-weight:900;border-radius:999px;padding:4px 12px;margin-bottom:8px;font-size:14px;letter-spacing:1px}.todo li.done{color:#2f9e5f;text-decoration:line-through}
-.clock{position:absolute;right:12px;top:12px;z-index:2;background:#1b1720;color:#7dff9a;font-family:"Courier New",monospace;font-weight:900;padding:5px 12px;border-radius:8px;border:3px solid #fff;font-size:26px;text-align:center;line-height:1}
-.clock small{display:block;font-size:9px;letter-spacing:1px;color:#b8ffc8;margin-bottom:3px;font-family:Tahoma,sans-serif}
-.clock.hurry{color:#ff5c8a;animation:hurry .5s ease-in-out infinite alternate}.clock.hurry small{color:#ffb3c8}
-@keyframes hurry{to{transform:scale(1.08)}}
-.timebar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.6);z-index:2}
-.timebar div{height:100%;width:100%;background:linear-gradient(90deg,#ff5c8a,#ffb3d6,#7dff9a);transition:width 1s linear}
-.toast{position:absolute;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;z-index:3;background:#fff;border:3px solid #e85fa8;border-radius:14px;padding:10px 14px;font-weight:900;color:#5a2350;box-shadow:0 4px 0 rgba(141,42,116,.3);transition:.3s;white-space:nowrap;font-size:14px}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.side{background:#fff;padding:12px 14px;display:flex;flex-direction:column;min-height:600px;max-height:640px}
-.side h3{margin:0 0 6px;font-family:"Trebuchet MS",sans-serif;color:#e85fa8;letter-spacing:2px;text-align:right;font-size:22px}
-#panel{flex:1;overflow:auto;padding-right:4px}
-#panel h4{margin:10px 0 6px;font-size:12px;letter-spacing:2px;color:#c43f8e;text-align:center}
-.row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.tile{width:76px;border:2px solid #f2c4dc;border-radius:12px;background:#fff;padding:4px;display:grid;justify-items:center;gap:2px;font-size:9px;font-weight:900;color:#9a4a80;line-height:1.1}
-.tile svg{width:62px;height:62px}
-.tile.on{border-color:#e85fa8;box-shadow:0 0 0 3px #ffc4e1;background:#fff3f9}
-.swatch{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e7b6d2;font-size:12px;color:#c43f8e;font-weight:900;background:#fff}
-.swatch.on{box-shadow:0 0 0 3px #e85fa8,0 0 8px #ffb3d6}
-.chip{border:2px solid #f2c4dc;background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:900;color:#9a4a80}
-.chip.big{font-size:13px;padding:8px 12px}
-.chip.on{background:#e85fa8;border-color:#e85fa8;color:#fff}
-.or{text-align:center;color:#b07aa2;font-size:12px;font-weight:900;margin:10px 0 0}
-.side-actions{display:flex;gap:8px;justify-content:space-between;padding-top:10px;border-top:2px dashed #f2c4dc;margin-top:8px}
-.side-actions .pill{font-size:13px;padding:9px 14px}
-.tabs{display:flex;flex-direction:column;gap:6px;padding-top:30px}
-.side-tab{writing-mode:vertical-rl;border:0;border-radius:0 14px 14px 0;padding:16px 8px;font-family:"Trebuchet MS",sans-serif;font-weight:900;font-size:15px;letter-spacing:2px;color:#c43f8e;background:#ffd6ea;box-shadow:2px 2px 0 rgba(141,42,116,.25)}
-.side-tab.on{background:#fff;color:#e85fa8}
-.bottom-bar{display:flex;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-
-/* party */
-.party-stage{position:relative;height:660px;border-radius:22px;overflow:hidden;background:linear-gradient(#141c3e,#2c3f7a 70%,#4a5e9a)}
-.party-stage .night{position:absolute;inset:0;background:radial-gradient(circle,#fff 0 1.4px,transparent 2px) 0 0/50px 46px,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 20px 24px/70px 60px;opacity:.8;animation:stageSnow 10s linear infinite}
-@keyframes stageSnow{to{background-position:0 460px,20px 600px}}
-.party-stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:#eef4ff;border-radius:50% 50% 0 0/30px 30px 0 0}
-.door{position:absolute;right:30px;bottom:50px;font-size:120px;z-index:0;opacity:.8}
-.me,.friend{position:absolute;bottom:20px;z-index:2;text-align:center;color:#fff;font-weight:900;transition:transform 1.2s cubic-bezier(.3,.8,.4,1)}
-.me{left:50%;width:250px;margin-left:-125px}.me svg{width:250px;height:auto}
-.friend{width:190px}.friend svg{width:190px;height:auto}
-.me span,.friend span{position:absolute;bottom:-4px;left:0;right:0;font-size:14px;text-shadow:1px 1px 0 #000}
-.f0{left:4%;transform:translateX(-170%)}.f1{right:20%;transform:translateX(330%)}.f2{right:2%;transform:translateX(250%)}
-.arrive .f0,.arrive .f1,.arrive .f2{transform:translateX(0)}
-.f1{bottom:40px}.f1 svg{width:170px}
-.bubble{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%) scale(0);background:#fff;color:#5a2350;border-radius:16px;padding:8px 10px;font-size:13px;width:170px;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.6,.5,1) 1.4s}
-.bubble:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
-.bubble b{display:block;color:#e85fa8;font-size:18px}
-.friend .bubble{top:2px}
-.arrive .bubble{transform:translate(-50%,-100%) scale(1)}
-.love .me{animation:hop .55s ease 5}
-.love .friend{animation:hop .55s ease 5 .1s}
-@keyframes hop{50%{margin-bottom:46px}}
-.bad .f0{transform:translateX(-190%);transition-delay:1.6s;transition-duration:2.4s}
-.bad .f1,.bad .f2{transform:translateX(330%);transition-delay:1.6s;transition-duration:2.4s}
-.bad .me{animation:sob .45s ease-in-out 6}
-@keyframes sob{25%{margin-left:-128px}75%{margin-left:-122px}}
-.tears .drop{animation:drip 1s linear infinite}.tears .d2{animation-delay:.4s}
-@keyframes drip{to{transform:translateY(110px);opacity:0}}
-#fx2{position:absolute;inset:0;z-index:4;pointer-events:none}
-#fx2 span{position:absolute;color:#ffb3d6;animation:floaty 1.6s ease-out infinite;opacity:0}
-@keyframes floaty{0%{opacity:0;transform:translateY(20px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.2)}}
-.verdict{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;width:min(420px,90%);text-align:center;padding:12px 16px;animation:popIn .4s cubic-bezier(.3,1.6,.5,1)}
-@keyframes popIn{from{transform:translateX(-50%) scale(.5);opacity:0}}
-.verdict .pct{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:50px;line-height:1;color:#e85fa8;-webkit-text-stroke:1px #8d2a74}
-.verdict h3{margin:4px 0;color:#5a2350}
-.verdict ul{list-style:none;padding:0;margin:4px 0 8px;font-size:13px;color:#7a4a70}
-.verdict li:before{content:"♡ ";color:#e85fa8}
-.verdict .pill{font-size:13px;padding:8px 14px;margin:3px}
-#measure{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden}
-
-@media(max-width:860px){
-  .girls{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .studio{grid-template-columns:1fr;}
-  .doll-box{min-height:420px;border-radius:22px 22px 0 0}
-  .tabs{flex-direction:row;padding:0;order:-1;justify-content:center}
-  .side-tab{writing-mode:horizontal-tb;border-radius:14px 14px 0 0;padding:10px 16px}
-  .side{max-height:none;min-height:0;border-radius:0 0 22px 22px}
-  #panel{max-height:420px}
-  .me{width:190px;margin-left:-95px}.me svg{width:190px}
-  .friend,.friend svg{width:130px}.f1 svg{width:120px}
-  .bubble{width:120px;font-size:11px}
-}
-</style>
-</head>
-<body class="mk-body">
-<nav class="site-nav"><a href="index.html">home</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
-
-<div class="mk">
-  <div class="mk-top"><h1>✦ GET READY WITH ME ✦</h1><a href="games.html">« all games</a></div>
-
+<link rel="stylesheet" href="dressgame.css">
+<link rel="stylesheet" href="type.css"></head>
+<body class="dg-body">
+<nav class="site-nav"><a href="index.html">home</a><a href="girls.html">the girls</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
+<div class="dg">
+  <div class="dg-top"><h1>✦ GET READY WITH ME ✦</h1><a href="games.html">« all games</a></div>
   <div class="screen">
-    <section id="scChoose" class="choose">
-      <h2>choose your girl</h2>
-      <div class="girls" id="girls"></div>
-      <div class="center"><button class="pill" id="toIntro" disabled>NEXT ♥</button></div>
-    </section>
-
-    <section id="scIntro" class="intro hidden">
-      <div class="card">
-        <div class="phone">📱</div>
-        <p id="introText"></p>
-        <button class="pill" id="toStudio">LET'S GO ✦</button>
-        <div style="margin-top:10px"><button class="pill ghost" id="newPlan">↻ different plan</button></div>
-        <div style="margin-top:10px"><button class="pill ghost" id="backChoose">pick someone else</button></div>
-      </div>
-    </section>
-
-    <section id="scStudio" class="hidden">
-      <div class="studio">
-        <div class="doll-box">
-          <div class="todo"><b>TONIGHT:</b><div class="tonight" id="tonight"></div><div class="tonight-hint" id="tonightHint"></div><b style="margin-top:4px">BEFORE 8PM:</b><ul id="checklist"></ul></div>
-          <div class="clock" id="clock">10:00</div>
-          <div class="timebar"><div id="timeBar"></div></div>
-          <div class="toast hidden" id="toast" role="status"></div>
-          <svg id="studioSvg" viewBox="44 -16 212 250" preserveAspectRatio="xMidYMid meet"><g id="studioDoll"></g></svg>
-        </div>
-        <div class="side">
-          <h3 id="panelTitle">DO YOUR HAIR</h3>
-          <div id="panel"></div>
-          <div class="side-actions"><button class="pill ghost" id="resetLook">RESET</button><button class="pill blue" id="nextStep">NEXT STEP »</button></div>
-        </div>
-        <div class="tabs">
-          <button class="side-tab on" data-tab="hair">hair</button>
-          <button class="side-tab" data-tab="makeup">makeup</button>
-          <button class="side-tab" data-tab="outfit">outfit</button>
-        </div>
-      </div>
-      <div class="bottom-bar"><button class="pill" id="ready">🚪 I'M READY!</button></div>
-    </section>
-
-    <section id="scParty" class="hidden">
-      <div class="party-stage" id="partyStage"></div>
-      <div class="verdict card hidden" id="verdict">
-        <div class="pct" id="pct2">0%</div>
-        <h3 id="vTitle"></h3>
-        <ul id="vNotes"></ul>
-        <button class="pill ghost" id="tryAgain">CHANGE MY LOOK</button>
-        <button class="pill" id="newGame">PLAY AGAIN ♥</button>
-      </div>
-    </section>
+    <section id="scChoose"></section>
+    <section id="scIntro" class="intro hidden"></section>
+    <section id="scStudio" class="hidden"></section>
+    <section id="scResult" class="hidden"></section>
   </div>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<svg id="measure" aria-hidden="true"></svg>
 <script src="common.js"></script>
-<script src="dollkit.js"></script>
 <script src="gamesound.js"></script>
-<script src="makeover.js"></script>
+<script>window.GAME={mode:'grwm'}</script>
+<script src="wardrobe.js"></script>
+<script src="dollengine.js"></script>
+<script src="dressgame.js"></script>
 </body>
 </html>

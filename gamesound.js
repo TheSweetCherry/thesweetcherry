@@ -54,6 +54,10 @@ window.GameSound = (() => {
       mel: [76, 76, 0, 79, 0, 76, 74, 72, 74, 0, 72, 69, 0, 72, 74, 0, 72, 72, 0, 76, 0, 72, 69, 67, 69, 0, 67, 64, 0, 67, 69, 0,
             81, 0, 79, 76, 79, 0, 76, 74, 76, 0, 74, 72, 74, 76, 72, 0, 79, 79, 0, 81, 79, 76, 74, 76, 74, 0, 72, 0, 71, 0, 72, 0],
       K: 'x...x...x...x...', S: '....x.......x...', H: '..x...x...x...x.', B: '' },
+    run: { bpm: 142, lead: 'square', chords: [[57, 60, 64], [55, 59, 62], [53, 57, 60], [55, 59, 62]],
+      mel: [69, 72, 76, 72, 74, 0, 72, 71, 72, 0, 76, 79, 76, 0, 74, 72, 71, 74, 79, 74, 72, 0, 71, 69, 71, 0, 74, 72, 71, 0, 67, 0,
+            81, 0, 79, 76, 79, 0, 76, 74, 76, 79, 81, 0, 79, 76, 74, 0, 72, 74, 76, 74, 72, 0, 71, 69, 71, 72, 74, 0, 76, 0, 0, 0],
+      K: 'x...x...x...x.x.', S: '....x.......x...', H: 'x.xxx.xxx.xxx.xx', B: '' },
     salon: { bpm: 94, lead: 'triangle', chords: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]],
       mel: [0, 72, 0, 76, 77, 0, 76, 72, 0, 71, 0, 74, 76, 0, 74, 71, 0, 69, 0, 72, 74, 0, 72, 69, 0, 67, 69, 71, 72, 0, 0, 0,
             0, 72, 0, 76, 79, 0, 77, 76, 0, 74, 0, 76, 77, 0, 76, 74, 0, 72, 0, 69, 71, 72, 74, 0, 72, 0, 0, 0, 0, 0, 0, 0],
@@ -67,7 +71,7 @@ window.GameSound = (() => {
       const s16 = step % 16, bar = Math.floor(step / 16) % 4, t = nextT;
       const ch = song.chords[bar];
       if (song.K[s16] === 'x') kick(t);
-      if (song.S[s16] === 'x') (song === SONGS.hype ? clap : snare)(t);
+      if (song.S[s16] === 'x') (song === SONGS.hype || song === SONGS.run ? clap : snare)(t);
       if (song.H && song.H[s16] === 'x') hat(t);
       if (song.B && song.B[s16] === 'x') bell(t);
       // bass on 8ths
@@ -80,12 +84,33 @@ window.GameSound = (() => {
       step++; nextT += sixteenth;
     }
   }
+
+  /* ---------- real tracks (mp3) with seamless crossfade loop ---------- */
+  const TRACKS = { snow: 'music-winter.mp3', hype: 'music-grwm.mp3', salon: 'music-salon.mp3', run: 'music-chase.mp3', girls: 'music-girls.mp3' };
+  const TVOL = { girls: .1, run: .35 };
+  let track = null, tA = null, tB = null, tCur = null, tVol = .45, tDuck = 1, tTimer = null;
+  function tSet() { [tA, tB].forEach(a => { if (a) a.volume = Math.max(0, Math.min(1, (a._f || 0) * tVol * tDuck * (musicOn ? 1 : 0))) }) }
+  function tStart() {
+    if (!track || !musicOn) return;
+    if (!tA) { tA = new Audio(track); tB = new Audio(track); [tA, tB].forEach(a => { a.preload = 'auto'; a._f = 0 }) }
+    if (tCur && !tCur.paused) return;
+    tCur = tA; tCur.currentTime = 0; tCur._f = 1; tSet(); tCur.play().then(() => { started = true }).catch(() => {});
+    clearInterval(tTimer); tTimer = setInterval(() => {
+      if (!tCur || tCur.paused || !tCur.duration) return;
+      const other = tCur === tA ? tB : tA, left = tCur.duration - tCur.currentTime, X = 2.5;
+      if (left < X && other.paused) { other.currentTime = 0; other._f = 0; other.play().catch(() => {}) }
+      if (!other.paused) { const k = Math.max(0, Math.min(1, 1 - left / X)); other._f = k; tCur._f = 1 - k; if (left <= .05 || tCur.ended) { tCur.pause(); tCur._f = 0; tCur = other; tCur._f = 1 } }
+      tSet();
+    }, 50);
+  }
+  function tStop() { clearInterval(tTimer); [tA, tB].forEach(a => { if (a) a.pause() }); started = false }
   function startMusic() {
+    if (track) return tStart();
     if (!musicOn || !song || started) return; if (!ctx()) return;
     ac.resume(); started = true; step = 0; nextT = ac.currentTime + .1;
     timer = setInterval(schedule, 40);
   }
-  function stopMusic() { clearInterval(timer); timer = null; started = false }
+  function stopMusic() { if (track) return tStop(); clearInterval(timer); timer = null; started = false }
 
   /* ---------- sound effects ---------- */
   function voice() {} // spoken comments removed on request
@@ -110,6 +135,19 @@ window.GameSound = (() => {
     [[62, .35], [61, .35], [60, .35], [59, 1.1]].reduce((at, [n, d]) => { osc('sawtooth', midi(n), at, d, .1, sfxBus, { vib: d > .5 ? 6 : 0, glide: d > .5 ? .97 : 0 }); return at + d }, t);
   }
   function win() { cheer() }
+  // running footsteps; the sound depends on what she's running on
+  function footstep(surface, loud) {
+    if (!sfxOn || !ctx()) return; if (ac.state !== 'running') ac.resume();
+    const t = ac.currentTime + .005, v = loud ? 1.6 : 1;
+    const thump = () => osc('sine', 120, t, .07, .32 * v, sfxBus, { glide: .45 });
+    if (surface === 'snow') { thump(); noise(t, .13, .32 * v, sfxBus, { type: 'lowpass', freq: 1700 }); noise(t + .025, .02, .12 * v, sfxBus, { type: 'highpass', freq: 4200 }); noise(t + .055, .02, .1 * v, sfxBus, { type: 'highpass', freq: 3800 }) }
+    else if (surface === 'ice') { thump(); osc('triangle', 1900 + Math.random() * 300, t, .035, .05 * v, sfxBus); noise(t, .035, .14 * v, sfxBus, { type: 'highpass', freq: 5000 }) }
+    else if (surface === 'path') { thump(); noise(t, .08, .26 * v, sfxBus, { type: 'bandpass', freq: 1300, q: .7 }) }
+    else { // street + subway: sneaker taps on pavement
+      thump(); noise(t, .035, .24 * v, sfxBus, { type: 'bandpass', freq: 2600, q: 2.2 });
+      if (surface === 'subway') [.1, .2].forEach((d, i) => { osc('sine', 120, t + d, .06, .12 / (i + 1) * v, sfxBus, { glide: .45 }); noise(t + d, .03, .1 / (i + 1) * v, sfxBus, { type: 'bandpass', freq: 2200, q: 2 }) });
+    }
+  }
   function meh(text) { if (!sfxOn || !ctx()) return; ac.resume(); const t = ac.currentTime; osc('triangle', midi(67), t, .3, .12, sfxBus); osc('triangle', midi(64), t + .3, .45, .12, sfxBus) }
   function lose() { sadTrombone() }
 
@@ -124,15 +162,16 @@ window.GameSound = (() => {
     const mk = (id) => { const b = document.createElement('button'); b.id = id; b.style.cssText = 'padding:7px 10px;font-size:12px;font-weight:900;border:3px outset #fff;background:#f7faff;color:#2b56a6;box-shadow:2px 2px 0 #14234a;cursor:pointer'; bar.appendChild(b); return b };
     const m = mk('gsMusic'), s = mk('gsSfx');
     const lab = () => { m.textContent = musicOn ? '♫ music: on' : '♫ music: off'; s.textContent = sfxOn ? '🔊 sounds' : '🔇 sounds'; m.classList.toggle('off', !musicOn); s.classList.toggle('off', !sfxOn); m.title = m.textContent; s.title = s.textContent };
-    m.onclick = e => { e.stopPropagation(); musicOn = !musicOn; LS.set('tscMusic', musicOn ? 'on' : 'off'); if (ac) musicBus.gain.value = musicOn ? .16 : 0; if (musicOn) startMusic(); lab() };
+    m.onclick = e => { e.stopPropagation(); musicOn = !musicOn; LS.set('tscMusic', musicOn ? 'on' : 'off'); if (ac) musicBus.gain.value = musicOn ? .16 : 0; if (track) { if (musicOn) { started = false; tStart() } else tStop(); tSet() } else if (musicOn) startMusic(); lab() };
     s.onclick = e => { e.stopPropagation(); sfxOn = !sfxOn; LS.set('tscSfx', sfxOn ? 'on' : 'off'); if (ac) sfxBus.gain.value = sfxOn ? .5 : 0; lab() };
     lab(); document.body.appendChild(bar);
   }
   function init(name) {
-    song = SONGS[name] || SONGS.snow; ui();
+    if (TRACKS[name]) { if (track !== TRACKS[name]) { tStop(); tA = tB = tCur = null } track = TRACKS[name]; tVol = TVOL[name] || .45; started = false; song = null } else { track = null; song = SONGS[name] || SONGS.snow } ui();
     const go = () => { startMusic(); if (started) { removeEventListener('pointerdown', go); removeEventListener('keydown', go) } };
     addEventListener('pointerdown', go); addEventListener('keydown', go);
-    document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend() : ac.resume() });
+    document.addEventListener('visibilitychange', () => { if (track && tCur) { document.hidden ? tCur.pause() : (musicOn && tCur.play().catch(() => {})) } if (!ac) return; document.hidden ? ac.suspend() : ac.resume() });
   }
-  return { init, win, meh, lose, cheer, voice, setSpeed: s => { speed = s } };
+  function duck(on) { tDuck = on ? .2 : 1; tSet(); if (!ac || !musicBus) return; const t = ac.currentTime; musicBus.gain.cancelScheduledValues(t); musicBus.gain.setTargetAtTime(musicOn ? (on ? .055 : .16) : 0, t, .1) }
+  return { init, win, meh, lose, cheer, voice, duck, step: footstep, sfx: () => sfxOn, setSpeed: s => { speed = s } };
 })();

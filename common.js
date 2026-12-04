@@ -27,7 +27,7 @@
 
   /* highlight current page in nav */
   const here = (location.pathname.split('/').pop() || 'index.html');
-  const page = ['dressup.html', 'makeover.html', 'nails.html'].includes(here) ? 'games.html' : here;
+  const page = ['dressup.html', 'makeover.html', 'nails.html', 'runner.html'].includes(here) ? 'games.html' : here;
   document.querySelectorAll('.site-nav a').forEach(a => { if (a.getAttribute('href') === page) a.classList.add('on') });
 
   /* falling snow + autumn leaves */

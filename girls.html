@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet the Girls ✦ TheSweetCherry</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Leckerli+One&family=Gochi+Hand&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+.girls-body{background:linear-gradient(rgba(20,35,74,.25),rgba(20,35,74,.25)),url('blue-leopard.jpg') center/900px auto repeat fixed}
+.meet{width:min(1150px,96vw);margin:26px auto 70px;text-align:center}
+.meet h1{font-size:clamp(48px,8.5vw,92px);margin:0}
+.meet .sub{display:inline-block;background:var(--cream);border:3px solid var(--wine);padding:7px 14px;font-weight:900;color:var(--cherry);margin:10px 0 22px}
+.stage{position:relative;padding:18px 10px 0;background:radial-gradient(ellipse at 50% 108%,#fff 0 22%,transparent 23%),linear-gradient(#ffe6f1,#f7d2e6 70%,#f2bfd9)}
+.lineup{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:4px}
+.pick{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit}
+.pick img{height:min(520px,52vw);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(90,20,60,.25));transition:transform .2s,filter .2s;transform-origin:50% 100%}
+.pick:hover img,.pick:focus-visible img{transform:translateY(-10px) scale(1.04) rotate(-1deg);filter:drop-shadow(0 14px 16px rgba(90,20,60,.35)) brightness(1.04)}
+.pick .gname{margin:8px 0 14px;font-family:'Leckerli One',Georgia,serif;font-size:clamp(20px,3vw,34px);line-height:1.1;text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff}
+.pick .gname small{display:block;font-family:'Patrick Hand',sans-serif;font-size:15px;color:#6b5a72;text-shadow:none}
+.pick .clickme{font-size:12px;font-weight:900;background:#fff;border:2px solid currentColor;border-radius:12px;padding:3px 9px;margin-bottom:16px;opacity:.85}
+.c-cherry{color:#e0609a}.c-yaz{color:#4a2a5e}.c-yara{color:#9a6438}.c-flo{color:#4f80c8}
+
+/* ---------- profile popup: 2000s trading card ---------- */
+.prof-wrap{position:fixed;inset:0;z-index:2147483000;background:rgba(20,10,30,.6);display:flex;align-items:center;justify-content:center;padding:12px;opacity:0;pointer-events:none;transition:opacity .15s}
+.prof-wrap.on{opacity:1;pointer-events:auto}
+.prof{--bg:#f9d3e4;--dot1:#f6b6d2;--dot2:#fde6a6;--dot3:#c9e7f5;--ink:#c0245f;--name:#f07ab0;--outline:#7a2a8a;--box:#fff8fb;
+  position:relative;height:min(94vh,980px);aspect-ratio:7/10;max-width:100%;overflow:hidden;border-radius:26px;border:6px solid #fff;box-shadow:0 0 0 3px var(--outline),10px 12px 0 rgba(0,0,0,.3);background:var(--bg) var(--confetti);font-family:'Gochi Hand','Patrick Hand',cursive;color:var(--ink)}
+.prof .art{position:absolute;right:-6%;bottom:2%;height:90%;z-index:1}
+.prof .art img{height:100%;width:auto}
+.prof .titles{position:absolute;left:5%;top:3%;z-index:3;transform:rotate(-4deg)}
+.prof .nick{font-family:Pacifico,cursive;font-size:clamp(20px,3.4vh,36px);color:var(--ink);text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;line-height:1;margin-left:10%}
+.prof h2{margin:-4px 0 0;font-family:'Leckerli One',Georgia,serif;font-weight:400;font-size:clamp(52px,10vh,104px);line-height:1;color:var(--name);-webkit-text-stroke:2px var(--outline);paint-order:stroke fill;
+  text-shadow:4px 0 0 #fff,-4px 0 0 #fff,0 4px 0 #fff,0 -4px 0 #fff,3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,6px 7px 0 var(--outline)}
+.prof .short{font-size:clamp(16px,2.3vh,22px);margin:16px 0 0 6%;color:var(--outline)}
+.prof .bubble{position:absolute;left:4%;top:26%;width:46%;aspect-ratio:1;z-index:2;border-radius:50%;background:var(--box);border:4px solid var(--outline);box-shadow:inset 0 0 0 6px var(--dot1);display:flex;align-items:center;justify-content:center;text-align:center;padding:9%;overflow:hidden;box-sizing:border-box;font-size:clamp(14px,2.2vh,21px);line-height:1.15;color:#4a2a40;transform:rotate(-3deg)}
+.prof .statbox{position:absolute;left:4%;bottom:5%;width:52%;z-index:2;padding:16px;border-radius:22px;background:var(--dots)}
+.prof .statin{background:var(--box);border-radius:14px;padding:6px 10px}
+.prof .row{display:flex;align-items:center;gap:8px;font-size:clamp(15px,2.3vh,22px);line-height:1.15;color:var(--ink);padding:4px 0}
+.prof .ico{position:relative;width:clamp(20px,3vh,28px);height:clamp(20px,3vh,28px);flex:none}
+.prof .ico svg{position:absolute;inset:0;width:100%;height:100%}
+.prof .ico b{position:relative;font-family:'Gochi Hand',cursive;font-size:clamp(13px,1.9vh,18px);color:var(--outline)}
+.prof .copy{position:absolute;right:4%;bottom:1.2%;z-index:3;font-family:Tahoma,sans-serif;font-size:10px;color:var(--outline);opacity:.7}
+.prof .x{position:absolute;right:12px;top:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:3px solid var(--outline);background:#fff;color:var(--outline);font-size:20px;font-weight:900;cursor:pointer}
+.prof .nav{position:absolute;right:12px;top:58px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.prof .nav button{width:38px;height:38px;border-radius:50%;border:3px solid var(--outline);background:#fff;color:var(--outline);font-size:15px;cursor:pointer}
+@media(max-width:760px){
+  .lineup{grid-template-columns:repeat(2,1fr)}
+  .pick img{height:62vw}
+  .prof{height:auto;width:100%;aspect-ratio:7/10.6}
+  .prof .bubble{font-size:13px;padding:8%}
+  .prof .row{font-size:14px}
+  .prof .statbox{padding:10px}
+}
+</style>
+<link rel="stylesheet" href="type.css"></head>
+<body class="girls-body">
+<nav class="site-nav"><a href="index.html">home</a><a href="girls.html">the girls</a><a href="games.html">games</a><a href="photobooth.html">photobooth</a><a href="quiz.html">let's quiz!</a><a href="blog.html">my blog</a></nav>
+<main class="meet">
+  <h1 class="y2k-title">meet the girls</h1>
+  <div class="sub">click on a girl to read her profile ♡</div>
+  <div class="window snowcap">
+    <div class="window-title">♡ the girls.exe</div>
+    <div class="stage"><div class="lineup" id="lineup"></div></div>
+  </div>
+</main>
+
+<div class="prof-wrap" id="wrap" aria-hidden="true">
+  <article class="prof" id="prof" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <div class="art"><img id="pImg" alt=""></div>
+    <div class="titles"><div class="nick" id="pNick"></div><h2 id="pName"></h2><div class="short" id="pShort"></div></div>
+    <div class="bubble" id="pBlurb"></div>
+    <div class="statbox"><div class="statin" id="pStats"></div></div>
+    <div class="copy">♡ TheSweetCherry</div>
+    <button class="x" id="close" aria-label="close">✕</button>
+    <div class="nav"><button id="prev" aria-label="previous girl">◀</button><button id="next" aria-label="next girl">▶</button></div>
+  </article>
+</div>
+
+<script src="common.js"></script>
+<script src="gamesound.js"></script>
+<script>
+const STATS = ['Street Style', 'Fashion Passion', 'Glitz & Glamour', 'Cozy Cuteness', 'Study Smarts', 'Drama Queen'];
+const GIRLS = [
+  { id: 'cherry', name: 'Cherry', nick: 'Cherry Pop', short: 'and that’s her real name, babe!', shape: 'heart', facts: ['never seen without her earphones in', 'a strawberry milkshake a day', 'chipped nails = total emergency', 'the group’s #1 hype girl'],
+    pal: { bg: '#fbd3e5', dot1: '#f7a9cb', dot2: '#ffe08a', dot3: '#bfe3f7', ink: '#c0245f', name: '#f472ab', outline: '#8a1d55', box: '#fff8fb' },
+    blurb: 'Cherry is studying to be a doctor, but she’s a total diva at heart! She always has a fresh playlist ready, and no vintage store can survive one of her shopping trips.' },
+  { id: 'yaz', name: 'Yaz', nick: 'Midnight Kitty', short: 'short for Yasmine', shape: 'star', facts: ['runs on iced coffee + loud music', 'copycats are her biggest pet peeve', 'silver rings on every finger', 'says what everyone is thinking'],
+    pal: { bg: '#d9c6ee', dot1: '#b996df', dot2: '#f6a9cb', dot3: '#9fd3f1', ink: '#5b2a82', name: '#8b4fc4', outline: '#33144d', box: '#fbf6ff' },
+    blurb: 'Yaz studies marketing, and she never goes anywhere without her lip balm! Her real talent? Creating a whole new outfit from scratch.' },
+  { id: 'yara', name: 'Yara', nick: 'Honey Bee', short: 'the sweetheart of the group', shape: 'flower', facts: ['cinnamon hot chocolate = love', 'always wearing a vintage scarf', 'remembers everyone’s birthday', 'can’t stand rude people'],
+    pal: { bg: '#f6e0bd', dot1: '#e9bb78', dot2: '#b9dca8', dot3: '#f4b3a3', ink: '#9a4e1c', name: '#e0954a', outline: '#5a2e10', box: '#fffaf1' },
+    blurb: 'Yara studies architecture and never leaves home without her sketchbook, full of pretty drawings and secret poems!' },
+  { id: 'flo', name: 'Flo', nick: 'Diamond Doll', short: 'short for Florence', shape: 'diamond', facts: ['owns more tea than shoes (almost)', 'the bigger the earrings, the better', 'never, ever underestimate her', 'always ready with a comeback'],
+    pal: { bg: '#d3e7fb', dot1: '#9cc8f2', dot2: '#d4c1f5', dot3: '#f6b9d6', ink: '#245aa3', name: '#5b97e3', outline: '#16325e', box: '#f7fbff' },
+    blurb: 'Flo is going to be a lawyer and she has never lost an argument! On the side she writes her very own fashion blog, and everyone reads it.' },
+];
+const SHAPES = {
+  heart: c => `<svg viewBox="0 0 40 40"><path d="M20 36C6 26 2 18 5 11c3-6 11-7 15-1 4-6 12-5 15 1 3 7-1 15-15 25z" fill="${c}" stroke="#fff" stroke-width="2.5"/></svg>`,
+  star: c => `<svg viewBox="0 0 40 40"><path d="M20 2l4.5 9.5 10-3-3.5 10 8 5.5-9.5 3 1 10.5-9.5-5-9.5 5 1-10.5-9.5-3 8-5.5-3.5-10 10 3z" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`,
+  flower: c => `<svg viewBox="0 0 40 40"><g fill="${c}" stroke="#fff" stroke-width="2"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="17" r="8"/><circle cx="27" cy="30" r="8"/><circle cx="13" cy="30" r="8"/><circle cx="9" cy="17" r="8"/></g><circle cx="20" cy="21" r="9" fill="${c}"/></svg>`,
+  diamond: c => `<svg viewBox="0 0 40 40"><path d="M10 6h20l8 10-18 22L2 16z" fill="${c}" stroke="#fff" stroke-width="2.5"/></svg>`,
+};
+const svgURL = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+function confetti(p) { return svgURL(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g opacity='.55'><circle cx='30' cy='40' r='22' fill='${p.dot1}'/><circle cx='190' cy='30' r='14' fill='${p.dot2}'/><circle cx='120' cy='130' r='30' fill='${p.dot3}'/><circle cx='230' cy='190' r='20' fill='${p.dot1}'/><circle cx='50' cy='210' r='12' fill='${p.dot2}'/><circle cx='160' cy='230' r='9' fill='${p.dot1}'/><circle cx='90' cy='70' r='8' fill='${p.dot2}'/></g></svg>`) }
+function dots(p) { return svgURL(`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect width='48' height='48' fill='${p.bg}'/><circle cx='10' cy='10' r='8' fill='${p.dot1}'/><circle cx='34' cy='12' r='6' fill='${p.dot3}'/><circle cx='22' cy='30' r='9' fill='${p.dot2}'/><circle cx='42' cy='38' r='5' fill='${p.ink}'/><circle cx='6' cy='40' r='5' fill='${p.dot3}'/></svg>`) }
+const $ = id => document.getElementById(id);
+$('lineup').innerHTML = GIRLS.map((g, i) => `<button class="pick c-${g.id}" data-i="${i}" aria-label="open ${g.name}'s profile">
+  <img src="meetsp-${g.id}.webp" alt="${g.name}"><div class="gname">${g.name}<small>${g.nick}</small></div></button>`).join('');
+
+let cur = 0, lastFocus = null;
+function open(i, push = true) {
+  cur = (i + GIRLS.length) % GIRLS.length; const g = GIRLS[cur], p = $('prof'), c = g.pal;
+  for (const k in c) p.style.setProperty('--' + k, c[k]);
+  p.style.setProperty('--confetti', confetti(c)); p.style.setProperty('--dots', dots(c));
+  $('pImg').src = `meetsp-${g.id}.webp`; $('pImg').alt = g.name;
+  $('pNick').textContent = g.nick; $('pName').textContent = g.name; $('pShort').textContent = g.short; $('pBlurb').textContent = g.blurb;
+  $('pStats').innerHTML = g.facts.map((k, j) => `<div class="row"><span class="ico">${SHAPES[g.shape](j % 2 ? c.dot1 : c.ink)}</span><span>${k}</span></div>`).join('');
+  if (!$('wrap').classList.contains('on')) { lastFocus = document.activeElement; $('wrap').classList.add('on'); $('wrap').setAttribute('aria-hidden', 'false'); $('close').focus() }
+  if (push) history.replaceState(null, '', '#' + g.id);
+}
+function close() { $('wrap').classList.remove('on'); $('wrap').setAttribute('aria-hidden', 'true'); history.replaceState(null, '', location.pathname); if (lastFocus) lastFocus.focus() }
+$('lineup').onclick = e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i) };
+$('close').onclick = close;
+$('prev').onclick = () => open(cur - 1);
+$('next').onclick = () => open(cur + 1);
+$('wrap').onclick = e => { if (e.target === $('wrap')) close() };
+document.addEventListener('keydown', e => { if (!$('wrap').classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1) });
+const h = location.hash.slice(1), hi = GIRLS.findIndex(g => g.id === h); if (hi >= 0) open(hi, false);
+try { GameSound.init('girls') } catch (e) { }
+</script>
+</body>
+</html>
