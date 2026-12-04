@@ -141,6 +141,19 @@ function startRun() {
   for (let z = 0; z < FAR; z += 6) spawnSide(z);
   hideScreens(); $('hud').classList.remove('hidden'); $('pauseBtn').classList.remove('hidden'); $('sprintBtn').classList.remove('hidden');
   last = performance.now(); GameSound.setSpeed(1);
+  showHowTo();
+}
+let howShown = false;
+function showHowTo() {
+  if (howShown) return; howShown = true;
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const rows = touch
+    ? [['👈 👉', 'swipe to switch lanes'], ['👆', 'swipe up to <b>jump</b>'], ['👇', 'swipe down to <b>slide</b>'], ['💨', 'hold the button to <b>sprint</b>'], ['🍒', 'grab cherries + catch the thief!']]
+    : [['<kbd>←</kbd> <kbd>→</kbd>', 'switch lanes'], ['<kbd>↑</kbd> / <kbd>space</kbd>', '<b>jump</b>'], ['<kbd>↓</kbd>', '<b>slide</b> under things'], ['hold <kbd>shift</kbd>', '<b>sprint</b> (watch your stamina)'], ['🍒', 'grab cherries + catch the thief!']];
+  const d = document.createElement('div'); d.className = 'howto';
+  d.innerHTML = `<h3>how to play ♡</h3>` + rows.map((r, i) => `<div class="hrow" style="animation-delay:${.15 + i * .35}s"><span class="k">${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  document.querySelector('.stage').appendChild(d);
+  setTimeout(() => d.classList.add('bye'), 6500); setTimeout(() => d.remove(), 7400);
 }
 const lapOf = i => Math.floor(i / LEVELS.length);
 const levelLen = i => LEVELS[i % LEVELS.length].len * (1 + lapOf(i) * .15);

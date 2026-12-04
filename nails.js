@@ -180,6 +180,7 @@ function render() {
   const H = HANDIMG[S.hand]; $('handsSvg').setAttribute('viewBox', `-10 -10 ${H.w * 2 - GAP + 20} ${H.h * .86}`);
   $('hands').innerHTML = handsSVG();
   $('stage').classList.toggle('locked', !game || !game.cur);
+  try { updWant() } catch (e) { }
 }
 function buildPanels() {
   $('rack').innerHTML = POLISH.map(p => `<button class="bottle${tool.type === 'polish' && tool.id === p.id ? ' on' : ''}" data-t="polish" data-id="${p.id}" title="${p.n}" aria-label="${p.n} polish">${bottleSVG(p.c, p.fill)}</button>`).join('');
@@ -280,6 +281,7 @@ function spawn(id, opts = {}) {
 }
 function tick(first) {
   if (!game || game.paused) return;
+  if (game.tut && !first) { drawLobby(); return }
   if (!first) game.t++;
   // arrivals
   for (const a of game.sched) if (!a.spawned && game.t >= a.t + (a.id === 'diane' && game.dianeLate ? 30 : 0)) { a.spawned = true; spawn(a.id, a.id === 'diane' && game.dianeAnnoyed ? { patMul: .7, say: 'I SAID I was running late. unbelievable.' } : {}) }
@@ -380,11 +382,29 @@ function drawLobby(entering) {
   });
 }
 function drawClient() {
+  setTimeout(() => { try { updWant() } catch (e) { } }, 0);
   const C = $('client');
   if (!game || !game.cur) { C.innerHTML = `<h3>your table</h3><div class="empty">✨ station free ✨<br><br>call the next client in from the waiting area</div>`; return }
   const w = game.cur, o = w.c.o;
-  const chips = [o.shapes.join(' / '), o.len === 'any' ? 'any length' : o.len, o.ring ? 'ring 💍' : ''].filter(Boolean).map(x => `<span>${x}</span>`).join('');
-  C.innerHTML = `<h3>${w.c.n}</h3><div class="who"><img src="${IMG(w.id, w.mood)}" alt="${w.c.n}"><div class="target">${targetSVG(o)}<span>like this ↖</span></div></div><div class="say">“${w.c.ask}”</div><div class="chips">${chips}</div><div class="svc"><div style="width:${game.svcLeft / game.svcMax * 100}%"></div></div>`;
+  const chips = `<ul class="want" id="wantList">${wants(o).map(w => `<li><i>${w.ic}</i><span>${w.t}</span><em>✓</em></li>`).join('')}</ul>`;
+  C.innerHTML = `<h3>${w.c.n}</h3><div class="who"><img src="${IMG(w.id, w.mood)}" alt="${w.c.n}"><div class="target">${targetSVG(o)}<span>like this ↖</span></div></div><div class="say">“${w.c.ask}”</div>${chips}<div class="svc"><div style="width:${game.svcLeft / game.svcMax * 100}%"></div></div>`;
+}
+function wants(o) {
+  const N = () => S.nails, L = [];
+  L.push({ ic: '💅', t: `<b>${o.shapes.slice(0, 2).join(' or ')}</b> shape`, ok: () => o.shapes.includes(S.shape) });
+  if (o.len !== 'any') L.push({ ic: '📏', t: `<b>${o.len}</b> nails`, ok: () => S.len === o.len });
+  const colOk = n => o.col.includes(n.p) || (o.anyOf && (o.anyOf[0].includes(n.p) || (n.pat && o.anyOf[1].includes(n.pat))));
+  L.push({ ic: '🎨', t: o.anyOf ? '<b>chrome or aura</b> polish' : `<b>${o.col.slice(0, 2).map(NAME).join(' or ')}</b> polish`, ok: () => N().filter(colOk).length >= 10 });
+  if (o.pat && !o.patOptional) L.push({ ic: '✨', t: `<b>${NAME(o.pat[0])}</b> nail art`, ok: () => N().filter(n => n.pat && o.pat.includes(n.pat)).length >= 6 });
+  if (o.minimal) L.push({ ic: '🤍', t: '<b>simple</b>: no art or bling', ok: () => !N().some(n => n.pat || n.st || n.gem || n.tip) });
+  (o.need || (o.deco.length ? [o.deco[0]] : [])).forEach(d => L.push({ ic: '💎', t: `<b>${NAME(d)}</b>`, ok: () => N().some(n => n.tip === d || n.gem === d || n.st === d) }));
+  if (o.ring) L.push({ ic: '💍', t: 'a <b>ring</b>', ok: () => S.rings.some(Boolean) });
+  if (o.extra) L.push({ ic: '👑', t: '<b>lots</b> of bling (6+ nails)', ok: () => N().filter(n => n.gem || n.st || n.tip).length >= 6 });
+  return L;
+}
+function updWant() {
+  const u = $('wantList'); if (!u || !game || !game.cur) return;
+  wants(game.cur.c.o).forEach((w, i) => { const li = u.children[i]; if (li) li.classList.toggle('ok', !!w.ok()) });
 }
 function hud() {
   if (!game) return;
@@ -406,7 +426,38 @@ function endShift() {
   $('nextDay').onclick = () => { day++; startShift() };
   $('again').onclick = () => startShift();
 }
-function startShift() { $('scStart').classList.add('hidden'); $('scEnd').classList.add('hidden'); $('scShift').classList.remove('hidden'); $('techImg').src = tech.img; $('techName').textContent = tech.n + ' · nail tech'; buildPanels(); newGame() }
+let tutShown = false;
+function nailTutorial() {
+  if (tutShown || day !== 1 || !window.Coach) return; tutShown = true; game.tut = true;
+  const first = game.queue[0]; if (!first) { game.tut = false; return }
+  const o = first.c.o, nm = first.c.n, N = () => S.nails;
+  const tab = t => ({ el: `.tabbtn[data-tab="${t}"]`, text: `open the <b>${{ art: 'nail art', designs: 'tips + bling', rings: 'rings', shape: 'shape' }[t]}</b> tab`, done: () => $('tab').dataset.on === t });
+  const steps = [
+    { el: '#lobby .waiter', text: `<b>${nm}</b> just walked in! 👆 click her to bring her to your table`, done: () => !!game.cur },
+    { el: '#wantList', text: `this is <b>her order</b> ✦ every line gets a ✓ when you get it right`, time: 5000 },
+  ];
+  steps.push(tab('shape'));
+  steps.push({ el: `#opts [data-t="shape"][data-id="${o.shapes[0]}"]`, text: `pick a <b>${o.shapes[0]}</b> shape`, done: () => o.shapes.includes(S.shape) });
+  if (o.len !== 'any') steps.push({ el: `#opts [data-t="len"][data-id="${o.len}"]`, text: `now make them <b>${o.len}</b>`, done: () => S.len === o.len });
+  const c0 = o.col[0];
+  steps.push({ el: `#rack [data-id="${c0}"]`, text: `pick the <b>${NAME(c0)}</b> polish 💅`, done: () => tool.type === 'polish' && o.col.includes(tool.id) });
+  steps.push({ el: '#allBtn', text: `tap here to paint <b>all 10 nails</b> at once (or click each nail)`, done: () => N().filter(n => o.col.includes(n.p)).length >= 10 });
+  if (o.pat && !o.patOptional) {
+    steps.push(tab('art'));
+    steps.push({ el: `#opts [data-t="pattern"][data-id="${o.pat[0]}"]`, text: `pick <b>${NAME(o.pat[0])}</b>`, done: () => tool.id === o.pat[0] });
+    steps.push({ el: '#stage', text: `click nails to add it ✦`, done: () => N().filter(n => n.pat === o.pat[0]).length >= 3 });
+  }
+  (o.need || (o.deco.length ? [o.deco[0]] : [])).forEach(d => {
+    const t = STICKERS.some(x => x.id === d) ? 'art' : 'designs';
+    steps.push(tab(t));
+    steps.push({ el: `#opts [data-id="${d}"]`, text: `pick the <b>${NAME(d)}</b>`, done: () => tool.id === d });
+    steps.push({ el: '#stage', text: `click a few nails to add it ✦`, done: () => N().some(n => n.tip === d || n.gem === d || n.st === d) });
+  });
+  if (o.ring) { steps.push(tab('rings')); steps.push({ el: '#opts [data-t="ring"]', text: 'pick a ring', done: () => tool.type === 'ring' }); steps.push({ el: '#stage', text: 'click a finger to put it on 💍', done: () => S.rings.some(Boolean) }) }
+  steps.push({ el: '#doneBtn', text: `all done? press <b>DONE</b> to see what she thinks! (the clock starts after this ⏰)`, done: () => !game.cur || game.paused });
+  setTimeout(() => Coach.run(steps, { onEnd: () => { if (game) game.tut = false } }), 900);
+}
+function startShift() { $('scStart').classList.add('hidden'); $('scEnd').classList.add('hidden'); $('scShift').classList.remove('hidden'); $('techImg').src = tech.img; $('techName').textContent = tech.n + ' · nail tech'; buildPanels(); newGame(); nailTutorial() }
 
 /* ---------- events ---------- */
 $('hands').addEventListener('click', e => {

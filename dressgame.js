@@ -47,7 +47,7 @@
       ? `<img class="phoneimg" src="${PHONE[girl.id]}" alt="${girl.n}'s phone"><p><b>${others[0]}:</b> “${girl.n.toUpperCase()}!! we’re picking you up at 8 for <b>${theme.plan}</b> ${theme.icon} you have <b>5 minutes</b>, be READY 💅”</p><p class="rules">hint: ${theme.hint}. the girls will judge. no mercy.</p>`
       : `<div class="icon">${theme.icon}</div><p>today’s theme: <b>${theme.n}</b><br>${theme.plan}.</p><p class="rules">hint: ${theme.hint}. you get <b>5 minutes</b>, then the judges rate the look. they are NOT nice.</p>`;
     $('scIntro').innerHTML = `<div class="card">${txt}<button class="pill" id="go">LET’S GO ✦</button><div style="margin-top:10px"><button class="pill ghost" id="np">↻ different ${MODE === 'grwm' ? 'plan' : 'theme'}</button> <button class="pill ghost" id="back">pick someone else</button></div></div>`;
-    $('go').onclick = () => { look = { sel: {}, col: {} }; try { GameSound.init(MODE === 'grwm' ? 'hype' : 'snow') } catch (e) { } studio(); startTimer(SECS) };
+    $('go').onclick = () => { look = { sel: {}, col: {} }; try { GameSound.init(MODE === 'grwm' ? 'hype' : 'snow') } catch (e) { } studio(); startTimer(SECS); guide() };
     $('np').onclick = () => { newTheme(); introScreen(); sfx(1000, .05) };
     $('back').onclick = chooseScreen;
   }
@@ -110,9 +110,22 @@
   const fmt = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   function drawClock() { if (!$('clk')) return; $('clk').textContent = fmt(timeLeft); $('clock').classList.toggle('hurry', timeLeft <= 30); $('timeBar').style.width = (timeLeft / SECS * 100) + '%'; checklist() }
   function toast(m, img) { const t = $('toast'); if (!t) return; t.textContent = m; if (img) { const i = document.createElement('img'); i.src = img; i.className = 'toastphone'; t.prepend(i) } t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600) }
+  let guided = false;
+  function guide() {
+    if (guided || !window.Coach) return; guided = true;
+    Coach.run([
+      { el: '.todo', text: `this is your <b>${MODE === 'grwm' ? 'plan for tonight' : 'theme'}</b> + to-do list ✦ dress her to match it!`, time: 4500 },
+      { el: '.side-tab[data-tab="hair"]', text: 'these tabs are the <b>steps</b>: hair, makeup, clothes, shoes, extras', time: 4500 },
+      { el: '#panel', text: 'click any piece to put it on her 👗', time: 4000 },
+      { el: '#colors', text: 'pick a <b>colour</b> to recolour the last thing you chose 🎨', skipIf: () => $('colors').classList.contains('hidden'), time: 3500 },
+      { el: '#clock', text: 'watch the <b>clock</b>! you have 5 minutes (it starts after this guide ⏰)', time: 4000 },
+      { el: '#ready', text: `finished? press here and the judges rate her look 💅`, time: 4000 },
+    ]);
+  }
   function startTimer(sec) {
     clearInterval(timer); timeLeft = sec; drawClock();
     timer = setInterval(() => {
+      if (window.Coach && Coach.on) return;
       timeLeft--; drawClock();
       if (timeLeft === 60) toast(MODE === 'grwm' ? '“we’re 1 minute away!!”' : '⏰ 1 minute left!', MODE === 'grwm' ? PHONE[girl.id] : null);
       if (timeLeft === 10) toast(MODE === 'grwm' ? '🚗 *honk honk* they’re outside!!' : '⏰ 10 seconds!!');
